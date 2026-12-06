@@ -1,0 +1,37 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { JourneyMap, ScreensTable, TransitionsTable } from "./JourneyMap";
+
+<Meta title="Journey/Journey map" />
+
+# Journey map
+
+Every screen a client can reach in Otakoyi Control, and every way between them — from the first
+launch to the pult and the surfaces around it. The screens are live: each card is the screen's
+story, made of the same design-system components the app's routes use. Click a card to open the
+screen in a device frame; from there it is a clickable prototype that moves only along these
+arrows.
+
+<JourneyMap />
+
+## How the map stays true
+
+- **One source.** Screens and transitions are data (`journey/flow.ts`). The map, the tables below
+  and the prototype all read it; the prototype refuses a move the map doesn't have.
+- **It can't fall behind the app.** A unit test reads the app's routes and fails when a route has
+  no screen here, when an arrow points nowhere, when a screen can't be reached from Connect, or
+  when a screen has no way out.
+- **The walkthroughs are tests.** _Walkthrough · Try the demo_ and _Walkthrough · Wrong PIN_ tap
+  through the prototype by the labels on this map and check each arrival; CI runs them on every
+  change.
+- **What is stand-in.** The app gets the session, the config and navigation from the bridge and the
+  router; the prototype replaces them with a small state machine and the demo installation. Two
+  prototype-only rules: PIN `0000` answers "Wrong PIN", and tapping the viewfinder stands in for a
+  recognised QR. A dropped connection is the story's `simulate` control.
+
+## Screens
+
+<ScreensTable />
+
+## Transitions
+
+<TransitionsTable />

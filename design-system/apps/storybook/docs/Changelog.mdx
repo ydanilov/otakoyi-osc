@@ -7,6 +7,29 @@ import { Meta } from "@storybook/addon-docs/blocks";
 Design-system changes, newest first. Add an entry in the same PR as the change; mention renamed
 Figma components or variants explicitly (they are exporter API).
 
+## 2026-12-06 — Workbench: journey map, prototype, device frames, checks
+
+**Added**
+
+- **Journey › Journey map**: every screen of the app and every transition, each screen live from its
+  story, with a table of screens and of transitions with the rule behind each. One list of screens
+  and transitions feeds the map and the prototype; a unit test fails when the app gains a route the
+  map doesn't have, an arrow points nowhere or a screen can't be reached.
+- **Journey › Screens**: each screen as a clickable prototype built from the design-system
+  components the app's routes use. Two walkthroughs (Try the demo, Wrong PIN) are interaction tests.
+- **Frame** toolbar: iPhone, iPhone with keyboard, iPad portrait and landscape, browser, and a free
+  width dragged across the 600 pt breakpoint — at real size, with each device's safe-area insets.
+- **Checks** toolbar: hit targets, contrast, accessible names, axe-core, off-token colours,
+  truncated text, copy rules and the layout sensor, marked on the screen; a Copy tab lists every
+  string with its role and length.
+- **Docs › Workbench** explains all of it.
+
+**Found by the checks (not changed here)**
+
+- Muted text on raised surfaces (List Row values) is 4.42:1 in a List Card in the dark theme, under 4.5:1.
+- Destructive List Row text (Forget this installation) is 4.32:1 in a List Card in the dark theme.
+- A long client name in Client Logo (`lg`, phone) runs to the screen edges.
+
 ## 2026-11-16 — Setup in the Installation panel
 
 **Added**

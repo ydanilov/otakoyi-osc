@@ -5,6 +5,8 @@
     ".storybook/**/*.ts",
     ".storybook/**/*.tsx",
     "docs/**/*.tsx",
+    "journey/**/*.ts",
+    "journey/**/*.tsx",
     "../../packages/ui/nativewind-env.d.ts"
   ]
 }

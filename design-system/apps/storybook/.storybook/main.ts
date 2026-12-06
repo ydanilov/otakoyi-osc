@@ -10,7 +10,12 @@ const canvaskit = join(dirname(require.resolve("canvaskit-wasm")), "full");
 const fontDir = (pkg: string) => dirname(require.resolve(`${pkg}/package.json`));
 
 const config: StorybookConfig = {
-  stories: ["../docs/**/*.mdx", "../../../packages/ui/src/**/*.stories.tsx"],
+  stories: [
+    "../docs/**/*.mdx",
+    "../journey/**/*.mdx",
+    "../journey/**/*.stories.tsx",
+    "../../../packages/ui/src/**/*.stories.tsx",
+  ],
   addons: [
     // GFM: the docs pages use Markdown tables (Guidelines, Introduction, Changelog).
     {
