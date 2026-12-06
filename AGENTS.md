@@ -75,7 +75,10 @@ description. **Every component in `design-system/packages/ui` has a story**: `<C
 component, with `componentDocs()` (purpose, do/don't, anatomy, states, behaviour, accessibility,
 content limits, Figma component + variant → props) and a story per state/variant; `play` tests where
 interactive. Toolbar: theme, brand (Otakoyi + the two `/gallery` sample brands), phone/tablet
-viewport. Guidelines, Introduction and Changelog are MDX in `design-system/apps/storybook/docs`; add a Changelog
+viewport, **Frame** (device frames with safe-area insets, free width) and **Checks** (a11y, token,
+content and layout findings marked on screen) — see Docs › Workbench. **Journey** holds the app's
+screens as a clickable prototype and the Journey map, both from `design-system/apps/storybook/journey/flow.ts`:
+a new route in `apps/mobile/src/app` needs a node there (a unit test enforces it). Guidelines, Introduction and Changelog are MDX in `design-system/apps/storybook/docs`; add a Changelog
 entry with every design-system change.
 
 Run `pnpm verify` before every commit.

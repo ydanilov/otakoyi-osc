@@ -1,0 +1,68 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Workbench" />
+
+# Workbench
+
+Storybook here is more than a shelf of components. It shows the whole product — every screen,
+linked and clickable — on the devices it ships to, and checks it while you look. Everything below
+is in the toolbar above the canvas, and works on every story.
+
+## Journey
+
+**Journey › Journey map** is every screen of the app and every way between them, with each screen
+live from its story. **Journey › Screens** opens any screen as a clickable prototype made of the
+real components: tap through it and it moves along the map. The two _Walkthrough_ stories are
+interaction tests of the main paths, run in CI with everything else.
+
+The map and the prototype read one list of screens and transitions (`journey/flow.ts`). A unit test
+compares it with the app's routes, so a new screen in the app fails the build until it is on the
+map.
+
+## Frame
+
+Renders the story inside a device at its real size, with that device's safe-area insets — so
+layouts are judged around the Dynamic Island, the home indicator and the keyboard, as on the
+device.
+
+| Frame             | Size (pt)    | Safe area                     | Use it for                                   |
+| ----------------- | ------------ | ----------------------------- | -------------------------------------------- |
+| iPhone            | 393 × 852    | top 59, bottom 34             | The lobby controller (phone layouts)         |
+| iPhone · keyboard | 393 × 852    | bottom 336 (keyboard)         | Forms: does the field and its button show?   |
+| iPad · portrait   | 820 × 1180   | top 24, bottom 20             | The live VJ pult, held upright               |
+| iPad · landscape  | 1180 × 820   | top 24, bottom 20             | The live VJ pult (drawer, inspector)         |
+| Browser           | 1280 × 800   | none                          | The web pult served by the bridge            |
+| Free width        | 320–1440     | none                          | Drag the edge across the 600 pt breakpoint   |
+
+_Story default_ uses the frame a story asks for (the journey screens open in the iPhone); the
+component stories have none. Frames are scaled down to fit the canvas, never up; the caption says
+the zoom. Free width remembers its width for the session; focus the handle and use ← → (Shift for
+50 pt steps) to step it exactly.
+
+## Checks
+
+Marks problems right on the screen — a numbered outline per element — with a panel that lists them
+by category. It re-runs whenever the screen changes, so tap through a prototype with it on.
+
+| Category      | What is checked                                                                                                                      | Threshold                                              |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| Accessibility | Hit target of every control                                                                                                          | Error under 24 pt (WCAG 2.5.8), warning under 44 pt    |
+| Accessibility | Text contrast against what is behind it                                                                                              | 4.5:1, or 3:1 for large text (WCAG 1.4.3)              |
+| Accessibility | Every control has a name VoiceOver can read                                                                                          | —                                                      |
+| Accessibility | axe-core rules (roles, ARIA, labels, images)                                                                                         | Serious and critical are errors                        |
+| Design system | Text, background and border colours that no token produces for the current brand and mode                                            | Alpha ignored: tokens are used with opacity            |
+| Content       | Text cut off with an ellipsis; three dots instead of “…”; double spaces; placeholder copy; Title Case on buttons, tabs and links     | Sentence case, as in Guidelines › Content              |
+| Layout        | The layout sensor: a sheet header over its content, content cut off at the side                                                      | The same invariants CI fails on                        |
+
+**Copy** lists every string on the screen with its role and length — the content audit of a screen
+in one table; hover a row to find it.
+
+What it can't see: Skia controls draw into a canvas, so only their frame and name are checked (their
+colours are covered by the token contrast tests). Hit slop isn't in the web DOM, so a small visual
+with slop shows as a warning — check it has slop. Content under a sheet or scrolled out of view is
+skipped, like on the device. `window.__oscChecks()` returns the same report for scripts.
+
+## Theme and Brand
+
+Unchanged: switch the theme mode and the client brand; frames and checks follow them (the checks
+read the palette of the brand on show).

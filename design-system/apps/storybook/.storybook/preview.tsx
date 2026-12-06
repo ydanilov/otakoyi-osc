@@ -12,6 +12,8 @@ import tokens from "@osc/tokens/tokens.json";
 import { View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { FRAME_ITEMS, withFrame } from "./workbench/frames";
+import { withChecks } from "./workbench/Overlay";
 
 /**
  * Every story renders inside the same providers as the app: gestures, safe area, the client brand
@@ -72,11 +74,18 @@ const docsTheme = create({
   fontCode: '"JetBrains Mono", ui-monospace, monospace',
 });
 
+/** The brand a story renders with (toolbar brand + theme mode). */
+const storyBrand = (globals: Record<string, unknown>) => ({
+  ...(STORY_BRANDS[(globals.brand as StoryBrandId) ?? "otakoyi"] ?? STORY_BRANDS.otakoyi)?.brand,
+  mode: (globals.theme ?? "dark") as "dark" | "light",
+});
+
 // Layout sensor: `pnpm test-storybook` calls it after every story (see stories/layout.ts).
 (globalThis as { __oscLayout?: typeof layoutViolations }).__oscLayout = layoutViolations;
 
 const preview: Preview = {
-  decorators: [withProviders],
+  // First is innermost: checks see the framed story; the frame sits inside the app's providers.
+  decorators: [withChecks((ctx) => storyBrand(ctx.globals)), withFrame, withProviders],
   tags: ["autodocs"],
   globalTypes: {
     theme: {
@@ -91,6 +100,22 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    frame: {
+      description: "Device frame: real size in points and the device's safe-area insets",
+      toolbar: { title: "Frame", icon: "mobile", items: FRAME_ITEMS, dynamicTitle: true },
+    },
+    checks: {
+      description: "Accessibility, design-system and content checks, marked on the screen",
+      toolbar: {
+        title: "Checks",
+        icon: "accessibility",
+        items: [
+          { value: "off", title: "Checks off" },
+          { value: "on", title: "Checks on" },
+        ],
+        dynamicTitle: true,
+      },
+    },
     brand: {
       description: "Client brand (primary, accent). Status colours never change.",
       toolbar: {
@@ -101,7 +126,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { theme: "dark", brand: "otakoyi" },
+  initialGlobals: { theme: "dark", brand: "otakoyi", frame: "auto", checks: "off" },
   parameters: {
     layout: "padded",
     backgrounds: { disable: true },
@@ -126,7 +151,19 @@ const preview: Preview = {
       storySort: {
         order: [
           "Docs",
-          ["Getting started", "Introduction", "Principles", "Guidelines", "Pult anatomy", "Tokens", "Decisions", "Changelog"],
+          [
+            "Getting started",
+            "Workbench",
+            "Introduction",
+            "Principles",
+            "Guidelines",
+            "Pult anatomy",
+            "Tokens",
+            "Decisions",
+            "Changelog",
+          ],
+          "Journey",
+          ["Journey map", "Screens"],
           "Foundations",
           "Chrome",
           "Forms",
