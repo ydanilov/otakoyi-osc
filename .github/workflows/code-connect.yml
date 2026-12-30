@@ -31,4 +31,9 @@ jobs:
             echo "::error::Add the FIGMA_ACCESS_TOKEN_OSC repository secret first (Settings → Secrets and variables → Actions)."
             exit 1
           fi
-          pnpm figma:publish
+          # The CLI exits 0 even when Figma refuses the upload (e.g. another library is active).
+          pnpm figma:publish 2>&1 | tee publish.log
+          if grep -q "Failed to upload" publish.log; then
+            echo "::error::Figma refused the upload. If another library is active: Figma → Admin → Settings → Code Connect."
+            exit 1
+          fi
