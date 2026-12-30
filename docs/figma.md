@@ -201,7 +201,7 @@ styles (ADR-022). Templates and the registry are in `design-system/packages/ui/f
 - `pnpm --filter @osc/ui test` runs every template for every variant and writes the snippets to
   `src/figma/snippets.tsx`, which `pnpm typecheck` checks. After a wanted change:
   `pnpm --filter @osc/ui exec vitest run -u`.
-- Publish: Actions → Publish Code Connect (needs `FIGMA_ACCESS_TOKEN` with `code_connect:write` and
+- Publish: Actions → Publish Code Connect (needs the secret `FIGMA_ACCESS_TOKEN_OSC` with `code_connect:write` and
   `file_content:read`). On the Professional plan only one library per team is active: the one chosen
   in Figma's Code Connect settings.
 
