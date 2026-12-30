@@ -14,7 +14,9 @@
   },
   "scripts": {
     "typecheck": "tsc -p .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "figma:check": "figma connect parse --exit-on-unreadable-files --skip-update-check",
+    "figma:publish": "figma connect publish --exit-on-unreadable-files --skip-update-check"
   },
   "dependencies": {
     "@osc/controls": "workspace:*",
@@ -40,6 +42,7 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
+    "@figma/code-connect": "2.0.2",
     "@storybook/react-native-web-vite": "10.6.3",
     "storybook": "10.6.3"
   },

@@ -1,0 +1,1466 @@
+{
+  "$description": "Every component in the Figma library (file OtakoyiOSC, pages Components and Patterns) and how it maps to code. connected: has a Code Connect template here. inline: drawn inside the component in `code`. figmaOnly: no code, `why` says the reason. `props` are the Figma property definitions the templates read. Checked by src/figma/code-connect.test.ts.",
+  "components": [
+    {
+      "figma": "Icon/caret-down",
+      "node": "23-21",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/check",
+      "node": "23-26",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/x",
+      "node": "23-31",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/plus",
+      "node": "23-36",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/minus",
+      "node": "23-41",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/power",
+      "node": "23-46",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/lightning",
+      "node": "23-51",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/eye",
+      "node": "23-56",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/lock-simple",
+      "node": "23-61",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/warning",
+      "node": "23-66",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/arrows-clockwise",
+      "node": "23-71",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/wifi-high",
+      "node": "23-76",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/wifi-slash",
+      "node": "23-81",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/broadcast",
+      "node": "23-86",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/waveform",
+      "node": "23-91",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/crosshair",
+      "node": "23-96",
+      "status": "figmaOnly",
+      "why": "not in ds/icons.ts yet"
+    },
+    {
+      "figma": "Icon/hand-tap",
+      "node": "23-101",
+      "status": "figmaOnly",
+      "why": "not in ds/icons.ts yet"
+    },
+    {
+      "figma": "Icon/dots-six-vertical",
+      "node": "23-106",
+      "status": "figmaOnly",
+      "why": "not in ds/icons.ts yet"
+    },
+    {
+      "figma": "Icon/arrow-counter-clockwise",
+      "node": "23-111",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/gear-six",
+      "node": "27-48",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/qr-code",
+      "node": "27-53",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/scan",
+      "node": "27-58",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/sign-out",
+      "node": "27-63",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/sun",
+      "node": "27-68",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/moon",
+      "node": "27-73",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/device-mobile",
+      "node": "27-78",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/info",
+      "node": "27-83",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/caret-left",
+      "node": "27-88",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/caret-right",
+      "node": "27-93",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/vibrate",
+      "node": "27-98",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/clock-counter-clockwise",
+      "node": "27-103",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/lifebuoy",
+      "node": "27-108",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/key",
+      "node": "27-113",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/user",
+      "node": "27-118",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/circle-half",
+      "node": "27-123",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/sliders-horizontal",
+      "node": "27-128",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/monitor",
+      "node": "27-133",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/bell",
+      "node": "27-138",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/eye-slash",
+      "node": "27-143",
+      "status": "figmaOnly",
+      "why": "not in ds/icons.ts yet"
+    },
+    {
+      "figma": "Icon/flashlight",
+      "node": "62-191",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/pause",
+      "node": "62-196",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/arrow-clockwise",
+      "node": "62-201",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/hand-palm",
+      "node": "62-206",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/image",
+      "node": "76-183",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/upload-simple",
+      "node": "76-188",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/camera",
+      "node": "76-193",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/folder-simple",
+      "node": "76-198",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/trash",
+      "node": "76-203",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/crop",
+      "node": "76-208",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/images",
+      "node": "76-213",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/cloud-arrow-up",
+      "node": "76-218",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Icon/microphone",
+      "node": "80-196",
+      "status": "figmaOnly",
+      "why": "not in ds/icons.ts yet"
+    },
+    {
+      "figma": "Icon/microphone-slash",
+      "node": "80-201",
+      "status": "figmaOnly",
+      "why": "not in ds/icons.ts yet"
+    },
+    {
+      "figma": "Icon/caret-up-down",
+      "node": "137-14717",
+      "status": "connected",
+      "template": "icons"
+    },
+    {
+      "figma": "Status Bar",
+      "node": "46-103",
+      "status": "figmaOnly",
+      "why": "device chrome in mockups"
+    },
+    {
+      "figma": "Home Indicator",
+      "node": "46-108",
+      "status": "figmaOnly",
+      "why": "device chrome in mockups"
+    },
+    {
+      "figma": "Top Bar",
+      "node": "46-109",
+      "status": "connected",
+      "template": "top-bar",
+      "props": {
+        "Title": "Settings",
+        "showBack": true
+      }
+    },
+    {
+      "figma": "Brand Mark",
+      "node": "46-133",
+      "status": "connected",
+      "template": "brand-mark",
+      "props": {
+        "Size": [
+          "SM",
+          "MD",
+          "LG",
+          "Size4"
+        ]
+      }
+    },
+    {
+      "figma": "Wordmark",
+      "node": "46-140",
+      "status": "connected",
+      "template": "wordmark",
+      "props": {
+        "Size": [
+          "SM",
+          "LG"
+        ]
+      }
+    },
+    {
+      "figma": "Button",
+      "node": "10-19",
+      "status": "connected",
+      "template": "button",
+      "props": {
+        "Label": "Take control",
+        "Variant": [
+          "Primary",
+          "Secondary",
+          "Ghost",
+          "Destructive"
+        ],
+        "State": [
+          "Default",
+          "Disabled",
+          "Pressed"
+        ]
+      }
+    },
+    {
+      "figma": "Icon Button",
+      "node": "34-91",
+      "status": "connected",
+      "template": "icon-button",
+      "props": {
+        "Icon": {
+          "icon": "Icon/gear-six"
+        },
+        "State": [
+          "Default",
+          "Active"
+        ]
+      }
+    },
+    {
+      "figma": "Badge",
+      "node": "10-20",
+      "status": "connected",
+      "template": "badge",
+      "props": {
+        "Label": "FINE"
+      }
+    },
+    {
+      "figma": "Connection",
+      "node": "10-31",
+      "status": "connected",
+      "template": "connection",
+      "props": {
+        "State": [
+          "Online",
+          "Connecting",
+          "Offline"
+        ]
+      }
+    },
+    {
+      "figma": "Pult Select",
+      "node": "10-32",
+      "status": "connected",
+      "template": "pult-select",
+      "props": {
+        "Pult": "Lobby wall"
+      }
+    },
+    {
+      "figma": "Screen Tab",
+      "node": "10-39",
+      "status": "connected",
+      "template": "screen-tab",
+      "props": {
+        "Label": "Live 1",
+        "State": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    },
+    {
+      "figma": "Tab Bar",
+      "node": "47-268",
+      "status": "connected",
+      "template": "tab-bar",
+      "props": {
+        "Tabs": {
+          "slot": true
+        }
+      }
+    },
+    {
+      "figma": "Pult Header",
+      "node": "10-76",
+      "status": "connected",
+      "template": "pult-header",
+      "props": {
+        "Mode": [
+          "Control",
+          "View",
+          "Studio"
+        ]
+      }
+    },
+    {
+      "figma": "Page Dots",
+      "node": "46-200",
+      "status": "connected",
+      "template": "page-dots",
+      "props": {
+        "Count": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "Current": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      }
+    },
+    {
+      "figma": "Nav Item",
+      "node": "46-209",
+      "status": "connected",
+      "template": "nav-item",
+      "props": {
+        "Label": "Installation",
+        "Icon": {
+          "icon": "Icon/monitor"
+        },
+        "State": [
+          "Default",
+          "Active"
+        ]
+      }
+    },
+    {
+      "figma": "Master Bar",
+      "node": "85-396",
+      "status": "connected",
+      "template": "master-bar",
+      "props": {
+        "State": [
+          "Default",
+          "Muted"
+        ]
+      }
+    },
+    {
+      "figma": "Debug Tag",
+      "node": "118-13440",
+      "status": "connected",
+      "template": "debug-tag",
+      "props": {
+        "Address": "/wall/brightness",
+        "Value": "0.600",
+        "Rate": "12/s"
+      }
+    },
+    {
+      "figma": "Debug HUD",
+      "node": "118-13444",
+      "status": "connected",
+      "template": "debug-hud"
+    },
+    {
+      "figma": "Debug Row",
+      "node": "128-485",
+      "status": "connected",
+      "template": "debug-row",
+      "props": {
+        "Label": "Brightness",
+        "Address": "/wall/brightness",
+        "Value": "0.600",
+        "Rate": "12 msg/s",
+        "Kind": [
+          "Control",
+          "Metric"
+        ]
+      }
+    },
+    {
+      "figma": "OSC Log",
+      "node": "128-486",
+      "status": "connected",
+      "template": "osc-log"
+    },
+    {
+      "figma": "Input",
+      "node": "32-91",
+      "status": "connected",
+      "template": "input",
+      "props": {
+        "Label": "Bridge address",
+        "Value": "lobby-wall",
+        "Helper": "Can’t reach this address",
+        "Icon": {
+          "icon": "Icon/user"
+        },
+        "State": [
+          "Default",
+          "Focus",
+          "Error"
+        ]
+      }
+    },
+    {
+      "figma": "List Row",
+      "node": "32-123",
+      "status": "connected",
+      "template": "list-row",
+      "props": {
+        "Title": "Title",
+        "Value": "Value",
+        "Icon": {
+          "icon": "Icon/gear-six"
+        },
+        "Trailing": [
+          "Chevron",
+          "Value",
+          "Switch",
+          "None",
+          "Destructive"
+        ]
+      }
+    },
+    {
+      "figma": "Divider",
+      "node": "46-186",
+      "status": "connected",
+      "template": "divider",
+      "props": {
+        "Type": [
+          "Line",
+          "Label",
+          "Inset"
+        ]
+      }
+    },
+    {
+      "figma": "Note",
+      "node": "46-148",
+      "status": "connected",
+      "template": "note",
+      "props": {
+        "Text": "One device controls at a time, others vi",
+        "Icon": {
+          "icon": "Icon/info"
+        }
+      }
+    },
+    {
+      "figma": "Info Card",
+      "node": "46-152",
+      "status": "connected",
+      "template": "info-card",
+      "props": {
+        "Text": "No QR on screen? Ask on site to switch t",
+        "Icon": {
+          "icon": "Icon/lock-simple"
+        }
+      }
+    },
+    {
+      "figma": "Chip",
+      "node": "46-168",
+      "status": "connected",
+      "template": "chip",
+      "props": {
+        "Text": "1:42 left",
+        "Tone": [
+          "Primary",
+          "Warning",
+          "Critical",
+          "Muted"
+        ]
+      }
+    },
+    {
+      "figma": "Loader",
+      "node": "46-179",
+      "status": "connected",
+      "template": "loader",
+      "props": {
+        "Text": "Loading…",
+        "Tone": [
+          "Primary",
+          "Warning"
+        ]
+      }
+    },
+    {
+      "figma": "Stat Tile",
+      "node": "46-147",
+      "status": "connected",
+      "template": "stat-tile",
+      "props": {
+        "Label": "DEVICES",
+        "Value": "3",
+        "Size": [
+          "MD",
+          "LG"
+        ]
+      }
+    },
+    {
+      "figma": "Activity Row",
+      "node": "85-421",
+      "status": "connected",
+      "template": "activity-row",
+      "props": {
+        "Text": "Event",
+        "Time": "18:42",
+        "Kind": [
+          "Control",
+          "Restart",
+          "Error",
+          "Studio"
+        ]
+      }
+    },
+    {
+      "figma": "Value Input",
+      "node": "88-342",
+      "status": "connected",
+      "template": "value-input",
+      "props": {
+        "Label": "Delay",
+        "Value": "250",
+        "Unit": "ms",
+        "State": [
+          "Default",
+          "Focus",
+          "Error",
+          "Disabled"
+        ]
+      }
+    },
+    {
+      "figma": "Select",
+      "node": "88-626",
+      "status": "connected",
+      "template": "select",
+      "props": {
+        "Label": "Output",
+        "State": [
+          "Default",
+          "Open",
+          "Disabled"
+        ]
+      }
+    },
+    {
+      "figma": "Menu Switch",
+      "node": "156-14369",
+      "status": "connected",
+      "template": "menu-switch",
+      "props": {
+        "State": [
+          "Off",
+          "On",
+          "Disabled"
+        ]
+      }
+    },
+    {
+      "figma": "Fader",
+      "node": "11-79",
+      "status": "connected",
+      "template": "fader",
+      "props": {
+        "Label": "Intensity",
+        "Value": "0.60",
+        "Mode": [
+          "Absolute",
+          "Relative",
+          "Crossfade"
+        ],
+        "Orientation": [
+          "Vertical",
+          "Horizontal"
+        ],
+        "State": [
+          "Default",
+          "Fine",
+          "Disabled",
+          "Off",
+          "Active"
+        ]
+      }
+    },
+    {
+      "figma": "Knob",
+      "node": "11-112",
+      "status": "connected",
+      "template": "knob",
+      "props": {
+        "Label": "Hue shift",
+        "Value": "45°",
+        "Orientation": [
+          "Vertical",
+          "Horizontal"
+        ],
+        "Mode": [
+          "Absolute",
+          "Relative",
+          "Color"
+        ],
+        "State": [
+          "Default",
+          "Fine",
+          "Disabled",
+          "Active"
+        ],
+        "Size": [
+          "Compact",
+          "Regular"
+        ]
+      }
+    },
+    {
+      "figma": "Thumbstick",
+      "node": "31-250",
+      "status": "connected",
+      "template": "thumbstick",
+      "props": {
+        "State": [
+          "Idle",
+          "Dragging",
+          "Pressed",
+          "Disabled"
+        ]
+      }
+    },
+    {
+      "figma": "XY Pad",
+      "node": "11-147",
+      "status": "connected",
+      "template": "xy-pad",
+      "props": {
+        "State": [
+          "Default",
+          "Dragging",
+          "Disabled"
+        ]
+      }
+    },
+    {
+      "figma": "Meter",
+      "node": "11-172",
+      "status": "connected",
+      "template": "meter",
+      "props": {
+        "Level": [
+          "Normal",
+          "Warning",
+          "Critical"
+        ]
+      }
+    },
+    {
+      "figma": "Stepper",
+      "node": "85-344",
+      "status": "connected",
+      "template": "stepper",
+      "props": {
+        "Label": "Temperature",
+        "Value": "22.0",
+        "Unit": "°C",
+        "State": [
+          "Default",
+          "Changed",
+          "Disabled"
+        ]
+      }
+    },
+    {
+      "figma": "Toggle",
+      "node": "12-30",
+      "status": "connected",
+      "template": "toggle",
+      "props": {
+        "State": [
+          "Off",
+          "On",
+          "Disabled"
+        ],
+        "Size": [
+          "Compact",
+          "Regular"
+        ],
+        "Content": [
+          "Text",
+          "Image"
+        ]
+      }
+    },
+    {
+      "figma": "Pad",
+      "node": "12-40",
+      "status": "connected",
+      "template": "pad",
+      "props": {
+        "State": [
+          "Idle",
+          "Pressed",
+          "Disabled"
+        ],
+        "Size": [
+          "Compact",
+          "Regular"
+        ]
+      }
+    },
+    {
+      "figma": "Hold to Confirm",
+      "node": "12-59",
+      "status": "connected",
+      "template": "hold-to-confirm",
+      "props": {
+        "Tone": [
+          "Critical",
+          "Default"
+        ],
+        "State": [
+          "Idle",
+          "Holding",
+          "Done"
+        ]
+      }
+    },
+    {
+      "figma": "Segmented",
+      "node": "12-82",
+      "status": "connected",
+      "template": "segmented",
+      "props": {
+        "Content": [
+          "Text",
+          "Icon"
+        ],
+        "State": [
+          "Default",
+          "Disabled"
+        ]
+      }
+    },
+    {
+      "figma": "Group Button",
+      "node": "31-69",
+      "status": "connected",
+      "template": "group-button",
+      "props": {
+        "Label": "CUE",
+        "Caption": "KEYLOCK",
+        "showCaption": true,
+        "State": [
+          "Off",
+          "On",
+          "Disabled"
+        ]
+      }
+    },
+    {
+      "figma": "Button Group",
+      "node": "31-70",
+      "status": "connected",
+      "template": "button-group"
+    },
+    {
+      "figma": "Quick Action",
+      "node": "85-371",
+      "status": "connected",
+      "template": "quick-action",
+      "props": {
+        "Caption": "Flash",
+        "Icon": {
+          "icon": "Icon/flashlight"
+        },
+        "State": [
+          "Default",
+          "Pressed",
+          "Hold",
+          "Hold — holding",
+          "Disabled"
+        ]
+      }
+    },
+    {
+      "figma": "Button Grid",
+      "node": "12-83",
+      "status": "connected",
+      "template": "button-grid"
+    },
+    {
+      "figma": "Scene List",
+      "node": "12-114",
+      "status": "connected",
+      "template": "scene-list"
+    },
+    {
+      "figma": "Label",
+      "node": "12-140",
+      "status": "connected",
+      "template": "label",
+      "props": {
+        "Size": [
+          "MD",
+          "LG"
+        ]
+      }
+    },
+    {
+      "figma": "Color Picker",
+      "node": "12-141",
+      "status": "connected",
+      "template": "color-picker-basic"
+    },
+    {
+      "figma": "Unsupported Control",
+      "node": "12-151",
+      "status": "connected",
+      "template": "unsupported-control"
+    },
+    {
+      "figma": "Image Upload",
+      "node": "78-307",
+      "status": "connected",
+      "template": "image-upload",
+      "props": {
+        "Label": "Wall image",
+        "Hint": "16:9 · JPG PNG HEIC · ≤ 10 MB",
+        "State": [
+          "Empty",
+          "Selected",
+          "Uploading",
+          "Processing",
+          "Live",
+          "Error",
+          "Disabled"
+        ]
+      }
+    },
+    {
+      "figma": "Image Tile",
+      "node": "77-225",
+      "status": "connected",
+      "template": "image-tile",
+      "props": {
+        "State": [
+          "Default",
+          "Selected",
+          "Live",
+          "Uploading",
+          "Failed",
+          "Add"
+        ]
+      }
+    },
+    {
+      "figma": "Mic",
+      "node": "80-681",
+      "status": "connected",
+      "template": "mic",
+      "props": {
+        "Label": "Room sound",
+        "State": [
+          "Off",
+          "Listening",
+          "Peak",
+          "Permission denied",
+          "View only"
+        ]
+      }
+    },
+    {
+      "figma": "Prompt Preset",
+      "node": "83-322",
+      "status": "inline",
+      "code": "src/controls/Prompt.tsx"
+    },
+    {
+      "figma": "Prompt Field",
+      "node": "83-381",
+      "status": "inline",
+      "code": "src/controls/Prompt.tsx"
+    },
+    {
+      "figma": "Backdrop",
+      "node": "101-443",
+      "status": "connected",
+      "template": "backdrop"
+    },
+    {
+      "figma": "Client Logo",
+      "node": "101-446",
+      "status": "connected",
+      "template": "client-logo",
+      "props": {
+        "Logo": "AURORA",
+        "Tagline": "HALL · LIVE",
+        "Show tagline": true
+      }
+    },
+    {
+      "figma": "Gyroscope",
+      "node": "204-853",
+      "status": "connected",
+      "template": "gyroscope",
+      "props": {
+        "Label": "Device tilt",
+        "State": [
+          "Off",
+          "Live",
+          "Permission denied",
+          "View only"
+        ]
+      }
+    },
+    {
+      "figma": "Camera",
+      "node": "215-862",
+      "status": "figmaOnly",
+      "why": "not in code yet"
+    },
+    {
+      "figma": "List Card",
+      "node": "47-101",
+      "status": "connected",
+      "template": "list-card",
+      "props": {
+        "Rows": {
+          "slot": true
+        }
+      }
+    },
+    {
+      "figma": "Section",
+      "node": "47-128",
+      "status": "connected",
+      "template": "section",
+      "props": {
+        "Content": {
+          "slot": true
+        },
+        "Title": "INSTALLATION"
+      }
+    },
+    {
+      "figma": "Console Panel",
+      "node": "47-158",
+      "status": "connected",
+      "template": "console-panel",
+      "props": {
+        "Controls": {
+          "slot": true
+        },
+        "Title": "MIX",
+        "showTitle": true
+      }
+    },
+    {
+      "figma": "Dialog",
+      "node": "47-208",
+      "status": "connected",
+      "template": "dialog",
+      "props": {
+        "Meta": {
+          "slot": true
+        },
+        "Actions": {
+          "slot": true
+        },
+        "Title": "QR is on the installation screen",
+        "Body": "Scan it with the new phone or tablet. It",
+        "Icon": {
+          "icon": "Icon/qr-code"
+        },
+        "Container": [
+          "Modal",
+          "Sheet"
+        ]
+      }
+    },
+    {
+      "figma": "Release Card",
+      "node": "47-216",
+      "status": "connected",
+      "template": "release-card",
+      "props": {
+        "Notes": {
+          "slot": true
+        },
+        "Version": "v0.3.0",
+        "Date": "21 Oct 2026",
+        "showNew": true
+      }
+    },
+    {
+      "figma": "Release Note",
+      "node": "47-215",
+      "status": "connected",
+      "template": "release-note",
+      "props": {
+        "Text": "Thumbstick control for live pults",
+        "Latest": [
+          "true",
+          "false"
+        ]
+      }
+    },
+    {
+      "figma": "Pult Card",
+      "node": "47-246",
+      "status": "connected",
+      "template": "pult-card",
+      "props": {
+        "Title": "VJ console",
+        "Description": "4 screens · faders, knobs, thumbstick",
+        "Icon": {
+          "icon": "Icon/lightning"
+        },
+        "Primary": [
+          "true",
+          "false"
+        ]
+      }
+    },
+    {
+      "figma": "Viewfinder",
+      "node": "47-267",
+      "status": "connected",
+      "template": "viewfinder",
+      "props": {
+        "Size": [
+          "Phone",
+          "Tablet"
+        ]
+      }
+    },
+    {
+      "figma": "Scrim",
+      "node": "46-187",
+      "status": "connected",
+      "template": "scrim"
+    },
+    {
+      "figma": "Toast",
+      "node": "96-372",
+      "status": "connected",
+      "template": "toast",
+      "props": {
+        "Text": "Prompt deleted",
+        "Icon": {
+          "icon": "Icon/trash"
+        },
+        "Show action": true
+      }
+    },
+    {
+      "figma": "Touch Light",
+      "node": "134-795",
+      "status": "inline",
+      "code": "src/controls/TouchLight.tsx"
+    },
+    {
+      "figma": "Cue List",
+      "node": "355-889",
+      "status": "figmaOnly",
+      "why": "not in code yet"
+    },
+    {
+      "figma": "Tap Tempo",
+      "node": "355-910",
+      "status": "figmaOnly",
+      "why": "not in code yet"
+    },
+    {
+      "figma": "Audio Gain",
+      "node": "355-934",
+      "status": "figmaOnly",
+      "why": "not in code yet"
+    },
+    {
+      "figma": "Crossfader",
+      "node": "356-955",
+      "status": "figmaOnly",
+      "why": "not in code yet"
+    },
+    {
+      "figma": "Media Queue",
+      "node": "356-985",
+      "status": "figmaOnly",
+      "why": "not in code yet"
+    },
+    {
+      "figma": "Fader Bank Compact",
+      "node": "356-1016",
+      "status": "figmaOnly",
+      "why": "not in code yet"
+    },
+    {
+      "figma": "Schedule",
+      "node": "356-1075",
+      "status": "figmaOnly",
+      "why": "not in code yet"
+    },
+    {
+      "figma": "Channel Strip",
+      "node": "51-64",
+      "status": "inline",
+      "code": "src/pult/Panels.tsx"
+    },
+    {
+      "figma": "Fader Bank",
+      "node": "51-65",
+      "status": "connected",
+      "template": "fader-bank"
+    },
+    {
+      "figma": "Knob Group",
+      "node": "51-223",
+      "status": "connected",
+      "template": "knob-group"
+    },
+    {
+      "figma": "Knob Row",
+      "node": "51-443",
+      "status": "connected",
+      "template": "knob-row"
+    },
+    {
+      "figma": "Stepper Group",
+      "node": "85-2329",
+      "status": "connected",
+      "template": "stepper-group"
+    },
+    {
+      "figma": "Mix",
+      "node": "84-1027",
+      "status": "connected",
+      "template": "mix"
+    },
+    {
+      "figma": "Scene Bar",
+      "node": "51-618",
+      "status": "connected",
+      "template": "scene-bar"
+    },
+    {
+      "figma": "Layer Toggles",
+      "node": "51-558",
+      "status": "connected",
+      "template": "layer-toggles"
+    },
+    {
+      "figma": "Show Actions",
+      "node": "51-659",
+      "status": "connected",
+      "template": "show-actions"
+    },
+    {
+      "figma": "Camera Control",
+      "node": "51-688",
+      "status": "connected",
+      "template": "camera-control"
+    },
+    {
+      "figma": "Color Picker",
+      "node": "139-1797",
+      "status": "connected",
+      "template": "color-picker",
+      "props": {
+        "showSaturation": false,
+        "showBrightness": false,
+        "Style": [
+          "Knobs",
+          "Square"
+        ]
+      }
+    },
+    {
+      "figma": "Prompt Presets",
+      "node": "93-6659",
+      "status": "connected",
+      "template": "prompt-presets",
+      "props": {
+        "State": [
+          "Active",
+          "Applying",
+          "All off",
+          "Error",
+          "Editing",
+          "Empty"
+        ]
+      }
+    },
+    {
+      "figma": "Prompt Mix",
+      "node": "84-934",
+      "status": "connected",
+      "template": "prompt-mix"
+    },
+    {
+      "figma": "Prompt Editor Sheet",
+      "node": "96-2061",
+      "status": "inline",
+      "code": "src/controls/Prompt.tsx"
+    },
+    {
+      "figma": "Prompt Context Menu",
+      "node": "104-1663",
+      "status": "inline",
+      "code": "src/controls/Prompt.tsx"
+    },
+    {
+      "figma": "Prompt Deleted Toast",
+      "node": "104-1943",
+      "status": "inline",
+      "code": "src/controls/Prompt.tsx"
+    },
+    {
+      "figma": "Image Source Menu",
+      "node": "104-9792",
+      "status": "inline",
+      "code": "src/controls/media.tsx"
+    },
+    {
+      "figma": "Image Crop Sheet (system)",
+      "node": "104-9968",
+      "status": "figmaOnly",
+      "why": "system sheet"
+    },
+    {
+      "figma": "Uploads Library",
+      "node": "79-867",
+      "status": "inline",
+      "code": "src/controls/media.tsx"
+    },
+    {
+      "figma": "Installation Actions",
+      "node": "62-846",
+      "status": "connected",
+      "template": "installation-actions"
+    },
+    {
+      "figma": "Quick Actions Row",
+      "node": "85-2024",
+      "status": "connected",
+      "template": "quick-actions-row"
+    },
+    {
+      "figma": "Installation Switcher",
+      "node": "85-2127",
+      "status": "connected",
+      "template": "installation-switcher"
+    },
+    {
+      "figma": "Activity Log",
+      "node": "85-2248",
+      "status": "connected",
+      "template": "activity-log"
+    },
+    {
+      "figma": "System Screen",
+      "node": "285-1953",
+      "status": "connected",
+      "template": "system-screen",
+      "props": {
+        "Breakpoint": [
+          "Phone",
+          "Tablet"
+        ]
+      }
+    },
+    {
+      "figma": "Setup Screen",
+      "node": "367-2675",
+      "status": "connected",
+      "template": "setup-screen"
+    }
+  ]
+}
