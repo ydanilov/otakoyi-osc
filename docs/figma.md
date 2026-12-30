@@ -189,6 +189,22 @@ The "Try the demo" installation (`design-system/packages/schema/examples/try-the
 **Demo · Try the demo**: VJ console (tablet: Mix / FX / Cues / Scenes), Lighting cues, Lobby wall
 (phone: Live / Scenes).
 
+## Code Connect
+
+Figma Dev Mode and the Figma MCP server can show our code for a component instead of generated
+styles (ADR-022). Templates and the registry are in `design-system/packages/ui/figma`:
+
+- `components.json` lists every library component: `connected`, `inline` or `figmaOnly`. A new
+  Figma component needs an entry; one with code also needs a `<name>.figma.ts` template.
+- Pult controls show their config entry. The address in it is a placeholder: take the real one from
+  the OSC annotation.
+- `pnpm --filter @osc/ui test` runs every template for every variant and writes the snippets to
+  `src/figma/snippets.tsx`, which `pnpm typecheck` checks. After a wanted change:
+  `pnpm --filter @osc/ui exec vitest run -u`.
+- Publish: Actions → Publish Code Connect (needs `FIGMA_ACCESS_TOKEN` with `code_connect:write` and
+  `file_content:read`). On the Professional plan only one library per team is active: the one chosen
+  in Figma's Code Connect settings.
+
 ## Rules
 
 - Screens are built only from library instances and patterns; anything missing goes into the library first.

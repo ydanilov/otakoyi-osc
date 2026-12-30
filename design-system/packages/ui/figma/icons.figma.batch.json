@@ -1,0 +1,293 @@
+{
+  "templateFile": "./icons.figma.batch.ts",
+  "components": [
+    {
+      "url": "<OSC>?node-id=23-21",
+      "component": "CaretDownIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "CaretDownIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-26",
+      "component": "CheckIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "CheckIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-31",
+      "component": "XIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "XIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-36",
+      "component": "PlusIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "PlusIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-41",
+      "component": "MinusIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "MinusIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-46",
+      "component": "PowerIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "PowerIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-51",
+      "component": "LightningIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "LightningIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-56",
+      "component": "EyeIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "EyeIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-61",
+      "component": "LockSimpleIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "LockSimpleIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-66",
+      "component": "WarningIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "WarningIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-71",
+      "component": "ArrowsClockwiseIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "ArrowsClockwiseIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-76",
+      "component": "WifiHighIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "WifiHighIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-81",
+      "component": "WifiSlashIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "WifiSlashIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-86",
+      "component": "BroadcastIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "BroadcastIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-91",
+      "component": "WaveformIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "WaveformIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-111",
+      "component": "ArrowCounterClockwiseIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "ArrowCounterClockwiseIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-48",
+      "component": "GearSixIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "GearSixIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-53",
+      "component": "QrCodeIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "QrCodeIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-58",
+      "component": "ScanIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "ScanIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-63",
+      "component": "SignOutIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "SignOutIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-68",
+      "component": "SunIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "SunIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-73",
+      "component": "MoonIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "MoonIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-78",
+      "component": "DeviceMobileIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "DeviceMobileIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-83",
+      "component": "InfoIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "InfoIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-88",
+      "component": "CaretLeftIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "CaretLeftIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-93",
+      "component": "CaretRightIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "CaretRightIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-98",
+      "component": "VibrateIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "VibrateIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-103",
+      "component": "ClockCounterClockwiseIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "ClockCounterClockwiseIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-108",
+      "component": "LifebuoyIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "LifebuoyIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-113",
+      "component": "KeyIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "KeyIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-118",
+      "component": "UserIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "UserIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-123",
+      "component": "CircleHalfIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "CircleHalfIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-128",
+      "component": "SlidersHorizontalIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "SlidersHorizontalIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-133",
+      "component": "MonitorIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "MonitorIcon"
+    },
+    {
+      "url": "<OSC>?node-id=27-138",
+      "component": "BellIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "BellIcon"
+    },
+    {
+      "url": "<OSC>?node-id=62-191",
+      "component": "FlashlightIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "FlashlightIcon"
+    },
+    {
+      "url": "<OSC>?node-id=62-196",
+      "component": "PauseIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "PauseIcon"
+    },
+    {
+      "url": "<OSC>?node-id=62-201",
+      "component": "ArrowClockwiseIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "ArrowClockwiseIcon"
+    },
+    {
+      "url": "<OSC>?node-id=62-206",
+      "component": "HandPalmIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "HandPalmIcon"
+    },
+    {
+      "url": "<OSC>?node-id=76-183",
+      "component": "ImageIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "ImageIcon"
+    },
+    {
+      "url": "<OSC>?node-id=76-188",
+      "component": "UploadSimpleIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "UploadSimpleIcon"
+    },
+    {
+      "url": "<OSC>?node-id=76-193",
+      "component": "CameraIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "CameraIcon"
+    },
+    {
+      "url": "<OSC>?node-id=76-198",
+      "component": "FolderSimpleIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "FolderSimpleIcon"
+    },
+    {
+      "url": "<OSC>?node-id=76-203",
+      "component": "TrashIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "TrashIcon"
+    },
+    {
+      "url": "<OSC>?node-id=76-208",
+      "component": "CropIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "CropIcon"
+    },
+    {
+      "url": "<OSC>?node-id=76-213",
+      "component": "ImagesIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "ImagesIcon"
+    },
+    {
+      "url": "<OSC>?node-id=76-218",
+      "component": "CloudArrowUpIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "CloudArrowUpIcon"
+    },
+    {
+      "url": "<OSC>?node-id=137-14717",
+      "component": "CaretUpDownIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "CaretUpDownIcon"
+    }
+  ]
+}

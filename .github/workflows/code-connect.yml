@@ -1,0 +1,33 @@
+name: Publish Code Connect
+
+# Publishes design-system/packages/ui/figma to the OtakoyiOSC Figma library, so Dev Mode and the
+# Figma MCP server show our components instead of generated code (ADR-022).
+# By hand only: the Professional plan has one active Code Connect library per team, and the studio
+# site (ydanilov/otakoyi) publishes to the same team.
+# Needs the repository secret FIGMA_ACCESS_TOKEN (scopes: code_connect:write, file_content:read).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @osc/ui test
+      - name: Publish
+        env:
+          FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$FIGMA_ACCESS_TOKEN" ]; then
+            echo "::error::Add the FIGMA_ACCESS_TOKEN repository secret first (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          pnpm figma:publish

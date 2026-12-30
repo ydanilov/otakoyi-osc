@@ -57,6 +57,7 @@ pnpm figma-export --snapshot tools/figma-export/fixtures/template.json   # Figma
 pnpm pult-plan  --contract <path> [--form phone|tablet]   # contract → which controls land on which screen (ADR-017)
 pnpm pult-draft --contract <path> --out draft.json        # contract → draft config for testing
 pnpm pult-capacity                                        # regenerate docs/pult-capacity.md (verify checks it)
+pnpm figma:check                      # parse the Code Connect templates (ADR-022, docs/figma.md)
 pnpm --filter @osc/figma-plugin build # Otakoyi Inspector → tools/figma-plugin/dist (import manifest.json in Figma desktop)
 # Control gallery (every control × state × brand): open /gallery in the web pult or the app
 # Demo without hardware: open the web pult (or the app) → Connect → "Try the demo"

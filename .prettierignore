@@ -7,3 +7,4 @@ tools/figma-export/fixtures/*.config.json
 tools/figma-plugin/dist/
 docs/pult-capacity.md
 design-system/
+design-system/packages/ui/src/figma/snippets.tsx
