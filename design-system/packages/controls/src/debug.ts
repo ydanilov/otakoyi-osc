@@ -1,6 +1,7 @@
 import type { OscArg, OscMessage } from "@osc/core";
-import type { Control } from "@osc/schema";
+import { SHOW_ADDRESSES, type Control } from "@osc/schema";
 import type { ControlValue } from "./logic";
+import { isShowControl } from "./show";
 
 /**
  * Debug page (Installation › Debug, Settings › Developer › Debug; Figma Debug Tag / Debug HUD). Pure
@@ -134,6 +135,9 @@ export function formatRate(r: number): string {
  */
 export function debugAddress(c: Control): string {
   if (c.type === "buttonGroup") return c.buttons.map((b) => b.address).join(" · ");
+  if (c.type === "layerMixer") return `${c.address}/{layer}/{level,mute,solo}`;
+  if (isShowControl(c) && c.type !== "crossfader")
+    return `${c.address}/{${SHOW_ADDRESSES[c.type].sends.map((x) => x.slice(1)).join(",")}}`;
   if (c.type === "colorPicker" && c.format === "hsb") return `${c.address}/{h,s,b}`;
   if ("address" in c && typeof c.address === "string") return c.address;
   // Display-only controls (meter, label) listen on their feedback address.

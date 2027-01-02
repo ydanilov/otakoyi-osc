@@ -106,8 +106,8 @@
     {
       "figma": "Icon/dots-six-vertical",
       "node": "23-106",
-      "status": "figmaOnly",
-      "why": "not in ds/icons.ts yet"
+      "status": "connected",
+      "template": "icons"
     },
     {
       "figma": "Icon/arrow-counter-clockwise",
@@ -1103,8 +1103,19 @@
     {
       "figma": "Camera",
       "node": "215-862",
-      "status": "figmaOnly",
-      "why": "not in code yet"
+      "status": "connected",
+      "template": "camera",
+      "props": {
+        "Label": "Camera",
+        "State": [
+          "Off",
+          "Permission denied",
+          "View only",
+          "Back",
+          "Back · Torch",
+          "Front"
+        ]
+      }
     },
     {
       "figma": "List Card",
@@ -1249,44 +1260,44 @@
     {
       "figma": "Cue List",
       "node": "355-889",
-      "status": "figmaOnly",
-      "why": "not in code yet"
+      "status": "connected",
+      "template": "cue-list"
     },
     {
       "figma": "Tap Tempo",
       "node": "355-910",
-      "status": "figmaOnly",
-      "why": "not in code yet"
+      "status": "connected",
+      "template": "tap-tempo"
     },
     {
       "figma": "Audio Gain",
       "node": "355-934",
-      "status": "figmaOnly",
-      "why": "not in code yet"
+      "status": "connected",
+      "template": "audio-gain"
     },
     {
       "figma": "Crossfader",
       "node": "356-955",
-      "status": "figmaOnly",
-      "why": "not in code yet"
+      "status": "connected",
+      "template": "crossfader"
     },
     {
       "figma": "Media Queue",
       "node": "356-985",
-      "status": "figmaOnly",
-      "why": "not in code yet"
+      "status": "connected",
+      "template": "media-queue"
     },
     {
       "figma": "Fader Bank Compact",
       "node": "356-1016",
-      "status": "figmaOnly",
-      "why": "not in code yet"
+      "status": "connected",
+      "template": "layer-mixer"
     },
     {
       "figma": "Schedule",
       "node": "356-1075",
-      "status": "figmaOnly",
-      "why": "not in code yet"
+      "status": "connected",
+      "template": "schedule"
     },
     {
       "figma": "Channel Strip",

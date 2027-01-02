@@ -37,7 +37,14 @@ const SCALE_W = 34;
  * holds ~1.5 s, then falls; dB scale 0 / −6 / −12 / −24 / −48 on the right in mono 9 pt. Status
  * colours are never brandable. Maths: `@osc/controls` meter.ts.
  */
-export function Meter({ control: c, value }: ControlProps<"meter">) {
+export function Meter({
+  control: c,
+  value,
+  bare,
+}: ControlProps<"meter"> & {
+  /** No label / value header: another control draws its own around the column (Audio Gain). */
+  bare?: boolean;
+}) {
   const t = useTheme();
   const { size, onLayout } = useLayout();
   const v = typeof value === "number" ? value : c.min;
@@ -76,7 +83,7 @@ export function Meter({ control: c, value }: ControlProps<"meter">) {
   const showPeak = peak > 0.001;
 
   return (
-    <ControlFrame label={c.label} value={formatValue(v)}>
+    <ControlFrame label={bare ? undefined : c.label} value={bare ? undefined : formatValue(v)}>
       <View
         className="flex-1"
         onLayout={onLayout}
@@ -175,7 +182,7 @@ export function Meter({ control: c, value }: ControlProps<"meter">) {
  * after every commit — React then aborts with "Maximum update depth exceeded" (fix/feedback-echo-loop).
  * Only the fall needs a timer, and its effect runs when falling starts or stops.
  */
-function usePeak(level: number): number {
+export function usePeak(level: number): number {
   const state = React.useRef<PeakState>(NO_PEAK);
   const [, redraw] = React.useReducer((n: number) => n + 1, 0);
   state.current = stepPeak(state.current, level, Date.now());

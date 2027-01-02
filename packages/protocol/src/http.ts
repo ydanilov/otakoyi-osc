@@ -111,6 +111,14 @@ export function createBridgeHttp(opts: BridgeHttpOptions) {
       reorder: (pult: string, control: string, ids: string[]) =>
         call<PromptPresetDto[]>(`/api/prompts/order?${q(pult, control)}`, jsonInit("PUT", { ids })),
     },
+    camera: {
+      /** One JPEG frame of a camera control that is switched on. */
+      send: (pult: string, control: string, frame: Blob | ArrayBuffer | Uint8Array) =>
+        call<{ ok: true }>(`/api/camera?${q(pult, control)}`, {
+          method: "POST",
+          body: frame as BodyInit,
+        }),
+    },
     activity: (limit?: number) =>
       call<ActivityEntry[]>(`/api/activity${limit ? `?limit=${limit}` : ""}`),
     health: () => call<BridgeHealth>("/api/health", { cache: "no-store" }),

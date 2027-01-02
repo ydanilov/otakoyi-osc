@@ -27,4 +27,5 @@ Consequences, and add a row below. Read the relevant ADR before proposing a diff
 | 019 | [Design system lives in the public otakoyi-controls repo](019-design-system-in-the-public-repo.md)                         | Superseded by 020 |
 | 021 | [Setup lives in the Installation panel](021-setup-in-the-installation-panel.md)                                            | Accepted          |
 | 022 | [Code Connect for the design system](022-code-connect.md)                                                                  | Accepted          |
+| 023 | [Show controls and the camera feed](023-show-controls.md)                                                                  | Accepted          |
 | 020 | [One public repo](020-one-public-repo.md)                                                                                  | Accepted          |

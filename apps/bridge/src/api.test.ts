@@ -61,9 +61,14 @@ async function setup() {
     await new Promise((ok) => ws.on("open", ok));
     ws.send(JSON.stringify({ t: "hello", v: 1, device, role: "client", secret: "1234" }));
     await until(() => inbox.find((m) => m.t === "lease"));
+    socket = ws;
     return inbox;
   };
-  return { call, connect, received, tmp };
+  let socket: WebSocket | undefined;
+  /** Change the camera control from the connected device. */
+  const send = (value: unknown) =>
+    socket!.send(JSON.stringify({ t: "set", pult: "live", id: "camera", value }));
+  return { call, connect, send, received, tmp };
 }
 
 function until<T>(fn: () => T | undefined, ms = 2000): Promise<T> {
@@ -217,3 +222,52 @@ describe("prompt presets API", () => {
     expect(await (await call("/api/prompts?pult=live&control=prompt")).json()).toEqual([]);
   });
 });
+
+describe("camera frames", () => {
+  const path = "/api/camera?pult=live&control=camera";
+  const stream = "/camera/live/camera";
+
+  it("takes frames only while the camera is on, from the device in control, as JPEG", async () => {
+    const { call, connect, send } = await setup();
+    const post = (init: Parameters<typeof call>[1] = {}) =>
+      call(path, { method: "POST", body: JPEG, ...init });
+    await connect("phone");
+    expect((await post()).status).toBe(409); // off
+    send({ patch: { on: true } });
+    await until(poll(() => post().then((r) => r.status === 200)));
+    expect((await post({ device: "other" })).status).toBe(409);
+    expect((await post({ secret: "0000" })).status).toBe(401);
+    expect((await post({ body: GIF })).status).toBe(415);
+    const latest = await call(`${stream}.jpg`);
+    expect(new Uint8Array(await latest.arrayBuffer())).toEqual(JPEG);
+  });
+
+  it("streams frames to the installation and ends the stream when the camera goes off", async () => {
+    const { call, connect, send, received } = await setup();
+    await connect("phone");
+    expect((await call(`${stream}.mjpg`)).status).toBe(404);
+    send({ patch: { on: true } });
+    await until(() => received.find((m) => m.address === "/show/camera/on"));
+    await call(path, { method: "POST", body: JPEG });
+    const res = await call(`${stream}.mjpg`);
+    expect(res.headers.get("content-type")).toMatch(/multipart\/x-mixed-replace/);
+    const reader = res.body!.getReader();
+    const first = await reader.read();
+    expect(Buffer.from(first.value!).toString("latin1")).toContain("Content-Type: image/jpeg");
+    send({ patch: { on: false } });
+    for (;;) if ((await reader.read()).done) break;
+    expect((await call(`${stream}.jpg`)).status).toBe(404); // the last frame is not kept
+  });
+});
+
+/** Poll an async check through `until`. */
+function poll(fn: () => Promise<boolean>) {
+  let hit: true | undefined;
+  const go = () =>
+    void fn().then((ok) => {
+      if (ok) hit = true;
+      else setTimeout(go, 20);
+    });
+  go();
+  return () => hit;
+}

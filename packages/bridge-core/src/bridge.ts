@@ -208,6 +208,8 @@ export class Bridge {
         if (!store || !control) return this.error(peer, "unknown-control", `${msg.pult}/${msg.id}`);
         if (control.studioOnly && who.role !== "studio")
           return this.error(peer, "no-lease", "Studio-only control");
+        if (control.type === "schedule" && control.jump === "studio" && who.role !== "studio")
+          return this.error(peer, "no-lease", "Only the studio can change the schedule");
         const value = coerceValue(control, msg.value);
         if (value === undefined) return this.error(peer, "bad-value", `${msg.pult}/${msg.id}`);
         this.applyingFor = peer;

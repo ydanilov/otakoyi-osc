@@ -13,6 +13,7 @@ import {
   type DependsOn,
   type OscSpec,
 } from "./annotations";
+import { SHOW_ADDRESSES, TIME_OF_DAY } from "@osc/schema";
 import { DECORATIVE_ICONS, PANEL_PATTERNS, roleOf } from "./components";
 import { findFirst, textOf, walk, type FNode } from "./snapshot";
 
@@ -157,7 +158,8 @@ type Kind =
   | "meter"
   | "label"
   | "colorPicker"
-  | "image";
+  | "image"
+  | keyof typeof SHOW_ADDRESSES;
 
 function compatible(kind: Kind, e: AddressSpec): boolean {
   const untyped = !e.type && !e.values && !e.options && !e.range && !e.pair;
@@ -287,6 +289,32 @@ function optionCells(
       iconName: icon ? iconSlug(icon) : undefined,
     };
   });
+}
+
+/** Texts of every frame named like `name` inside a component, top to bottom. */
+function rowsOf(node: FNode, name: RegExp): string[][] {
+  const out: string[][] = [];
+  walk(node, (n) => {
+    if (n === node || n.type !== "FRAME" || !name.test(n.name)) return;
+    const texts: string[] = [];
+    walk(n, (x) => void (x.type === "TEXT" && x.text && texts.push(x.text.trim())));
+    out.push(texts);
+    return false;
+  });
+  return out;
+}
+
+/**
+ * Base address of a show control from its annotation: `<base>/{go,next}`, any of its parts
+ * (`<base>/go`), or just `<base>`. The layer mixer's layer is part of it:
+ * `<base>/{1–6}/level`.
+ */
+export function showBase(type: keyof typeof SHOW_ADDRESSES, address: string): string {
+  const { sends, reports } = SHOW_ADDRESSES[type];
+  const parts = [...sends, ...reports].filter(Boolean).map((x) => x.slice(1));
+  const end = new RegExp(`/(?:\\{[a-z, ]+\\}|${parts.join("|")})$`);
+  const base = plain(address).replace(end, "");
+  return type === "layerMixer" ? base.replace(/\/(?:\{[^}]*\}|[^/]+)$/, "") || base : base;
 }
 
 /** `Icon/device-mobile` → `device-mobile` (Phosphor kebab name, schema `icon`). */
@@ -759,6 +787,108 @@ export function mapFrame(body: FNode, opts: MapOptions = {}): FrameResult {
         else if (kind === "meter") return missing("no feedback address");
         if (kind === "label") c.text = typeof p.Value === "string" ? p.Value : (label ?? "");
         if (kind === "meter" && lower(p.Orientation) === "horizontal") c.orientation = "horizontal";
+        return push(annot?.nodeId);
+      }
+      case "camera":
+      case "cueList":
+      case "tapTempo":
+      case "audioGain":
+      case "crossfader":
+      case "mediaQueue":
+      case "layerMixer":
+      case "schedule": {
+        const entries = osc?.entries ?? [];
+        const first = entries[0];
+        if (!first) return missing();
+        const address =
+          kind === "layerMixer" && !/\/(level|mute|solo|\{[^}]*\})$/.test(plain(first.address))
+            ? first.address
+            : showBase(kind, first.address);
+        c.address = address;
+        entries.forEach((e, i) => {
+          if (e.address === address || plain(e.address).startsWith(`${address}/`))
+            annot!.used.add(i);
+        });
+        const range = entries.find((e) => e.range && e.type !== "int")?.range;
+        if (kind === "cueList") {
+          const e = entries.find((x) => x.options?.length || x.range);
+          const labels =
+            e?.options ??
+            (e?.range
+              ? Array.from(
+                  { length: e.range[1] - e.range[0] + 1 },
+                  (_, i) => `Cue ${e.range![0] + i}`,
+                )
+              : []);
+          if (!labels.length) {
+            issue(
+              "error",
+              "missing-options",
+              `${id}: list the cues on ${address}/go, e.g. "Q1 · Doors" | "Q2 · Intro"`,
+              node.id,
+            );
+            return;
+          }
+          const from = e?.options ? 1 : e!.range![0];
+          c.cues = labels.map((l, i) => ({
+            id: `cue-${i + 1}`,
+            label: l,
+            ...(from === 1 ? {} : { value: from + i }),
+          }));
+        }
+        if (kind === "audioGain" && range) [c.min, c.max] = range;
+        if (kind === "tapTempo" && range) [c.min, c.max] = range;
+        if (kind === "crossfader") {
+          const [a, b] = ["Deck A", "Deck B"].map(
+            (d) => rowsOf(node, new RegExp(`^${d}$`))[0]?.[1],
+          );
+          if (a) c.a = { label: a };
+          if (b) c.b = { label: b };
+        }
+        if (kind === "layerMixer") {
+          const layers = rowsOf(node, /^Strip\b/).map((r) => r[0] ?? "");
+          // `{1–6}` in the address names the layers by number, otherwise by their label.
+          const numbered = entries.some((e) => expandRange(e.address));
+          c.layers = layers.map((l, i) => ({
+            id: numbered ? String(i + 1) : slug(l) || String(i + 1),
+            label: l || String(i + 1),
+          }));
+          const said = entries.map((e) => expandRange(e.address)?.length).find(Boolean);
+          if (said && said !== layers.length)
+            issue(
+              "warning",
+              "option-count",
+              `${id}: ${layers.length} strips in Figma, ${said} layers in the OSC annotation`,
+              node.id,
+            );
+        }
+        if (kind === "schedule") {
+          const quiet = (keys.quiet ?? "").split("+");
+          c.slots = rowsOf(node, /^Slot$/).flatMap(([time = "", name = ""]) =>
+            TIME_OF_DAY.test(time)
+              ? [
+                  {
+                    id: slug(name) || slug(time),
+                    time,
+                    label: name || time,
+                    ...(quiet.includes(time) ? { quiet: true } : {}),
+                  },
+                ]
+              : [],
+          );
+        }
+        if (kind === "camera" && osc?.rateHz) c.fps = osc.rateHz;
+        applyKeys(c, keys, [
+          "target",
+          "lock",
+          "studioOnly",
+          "feedback",
+          ...(kind === "camera" ? ["fps", "quality", "facing"] : []),
+          ...(kind === "tapTempo" || kind === "audioGain" ? ["min", "max", "step", "default"] : []),
+          ...(kind === "tapTempo" ? ["beats"] : []),
+          ...(kind === "crossfader" ? ["default"] : []),
+          ...(kind === "schedule" ? ["jump"] : []),
+        ]);
         return push(annot?.nodeId);
       }
       default: {

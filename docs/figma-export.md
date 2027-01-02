@@ -140,6 +140,13 @@ needs an update in `tools/figma-export/src/components.ts` in the same PR.
 | Button Group › Group Button (Label, Caption, State)                                                                | `buttonGroup` with one button per Group Button; `State=On` → `default`                                            |
 | Button Grid · Scene List · Label · Meter · Color Picker · Image Upload                                             | same-named types                                                                                                  |
 | Mic                                                                                                                | `mic`; outputs from the annotated `<prefix>/level`, `/bands`, `/beat`                                             |
+| Camera                                                                                                             | `camera`; `N Hz` → `fps`                                                                                          |
+| Cue List                                                                                                           | `cueList`; cues = the quoted options on `<base>/go` (`"Q1 · Doors" \| "Q2 · Intro"`), or a range (`int 1–24`)     |
+| Tap Tempo · Audio Gain                                                                                             | `tapTempo` · `audioGain`; range and `step`, `default` from the annotation                                         |
+| Crossfader                                                                                                         | `crossfader`; scene names from the two captions                                                                   |
+| Media Queue                                                                                                        | `mediaQueue`; the drawn items are samples, the installation reports the real ones                                 |
+| Fader Bank Compact                                                                                                 | `layerMixer`; one layer per strip (`<base>/{1–6}/level` numbers them, otherwise the label is the id)              |
+| Schedule                                                                                                           | `schedule`; slots as drawn; `quiet=22:00` (several with `+`), `jump=control`                                      |
 | Prompt Presets (+ Prompt Mix on the same frame)                                                                    | `prompt`; a Prompt Mix sets `blend: true`                                                                         |
 | Console Panel, List Card, Section, Fader Bank, Channel Strip, Knob Group, Layer Toggles, Camera Control, Scene Bar | containers: the exporter looks inside; an OSC annotation on them is shared by the controls inside                 |
 | Status Bar, Home Indicator, Pult Header, Tab Bar, Page Dots, Icon/\*, Divider, …                                   | app chrome, skipped                                                                                               |
@@ -189,6 +196,8 @@ Inspector writes them and mirrors them into shared plugin data (namespace `otako
   (or `rgbFloat`, `rgbInt`, `hex`) opts into one message on `<base>`; with channel addresses in the
   annotation that is reported as `color-format`. The contract check accepts the three channels or
   one `color` parameter at `<base>`.
+- **Show controls** (Camera, Cue List, Tap Tempo, …) have parts under one address. Annotate
+  `<base>/{go,next}`, the parts one by one, or just `<base>`; the exporter writes `address: <base>`.
 - A line starting with `draft` is a note; draft annotations are listed in the report.
 
 **Depends on** — `when <control-id> = <value>` lines (or `is on` / `is off`) become `enabledWhen`

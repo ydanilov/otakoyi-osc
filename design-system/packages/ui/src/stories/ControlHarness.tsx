@@ -1,4 +1,4 @@
-import { messagesFor, type ControlValue } from "@osc/controls";
+import { afterInteraction, messagesFor, type ControlValue } from "@osc/controls";
 import type { Control, ControlType } from "@osc/schema";
 import * as React from "react";
 import { View } from "react-native";
@@ -17,6 +17,7 @@ export function ControlHarness({
   control,
   value,
   disabled,
+  studio,
   width = 220,
   height = 160,
   showOsc = true,
@@ -25,6 +26,7 @@ export function ControlHarness({
   control: Control;
   value: ControlValue;
   disabled?: boolean;
+  studio?: boolean;
   width?: number;
   height?: number;
   showOsc?: boolean;
@@ -37,7 +39,7 @@ export function ControlHarness({
   const Component = controlRegistry[control.type] as React.ComponentType<ControlProps<ControlType>>;
   const onChange = (next: ControlValue) => {
     const msgs = messagesFor(control, next, v);
-    setV(next);
+    setV(afterInteraction(control, v, next));
     setSent(
       msgs.length
         ? msgs
@@ -54,7 +56,7 @@ export function ControlHarness({
     <ControlServicesProvider value={services}>
       <View style={{ gap: 12 }}>
         <View style={{ width, height }}>
-          <Component control={control as never} value={v} onChange={onChange} disabled={disabled} />
+          <Component control={control as never} value={v} onChange={onChange} disabled={disabled} studio={studio} />
         </View>
         {showOsc && (
           <Text

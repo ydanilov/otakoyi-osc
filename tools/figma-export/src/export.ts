@@ -7,7 +7,14 @@
  * the same page and form factor (a state variant such as view-only or connection-lost) is skipped.
  * Controls of a page are merged across phone and tablet by id.
  */
-import { FORM_FACTORS, parseConfig, reflowForPhone, type FormFactor, type Grid } from "@osc/schema";
+import {
+  FORM_FACTORS,
+  parseConfig,
+  reflowForPhone,
+  SHOW_ADDRESSES,
+  type FormFactor,
+  type Grid,
+} from "@osc/schema";
 import { brandFromFigma } from "@osc/tokens";
 import { bottomOf, gridFor } from "./grid";
 import {
@@ -183,6 +190,12 @@ function topFrames(snap: Snapshot, section?: string): Array<{ frame: FNode; sect
 
 function addressesOf(c: RawControl): string[] {
   const out: string[] = [];
+  const show = SHOW_ADDRESSES[c.type as keyof typeof SHOW_ADDRESSES];
+  if (show && typeof c.address === "string") {
+    const layers =
+      c.type === "layerMixer" ? (c.layers as { id: string }[]).map((l) => `/${l.id}`) : [""];
+    return layers.flatMap((l) => show.sends.map((x) => `${String(c.address)}${l}${x}`));
+  }
   // A colour picker in the default `hsb` format sends on <address>/h, /s and /b.
   if (c.type === "colorPicker" && typeof c.address === "string" && (c.format ?? "hsb") === "hsb")
     out.push(...["h", "s", "b"].map((ch) => `${String(c.address)}/${ch}`));

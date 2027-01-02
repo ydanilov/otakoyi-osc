@@ -43,6 +43,16 @@ export function naturalHeightFor(c: AnyControl, s: ControlSizes): number | undef
     case "gyroscope":
       // Figma Gyroscope: header 18 + 12 + card 124 + 12 + message 18 (pult "lab / phone / motion").
       return 184;
+    case "camera":
+      // Figma Camera: header 28 + 12 + card + 12 + two message lines 36; the 16:9 preview takes
+      // what is left of the card (16 pt around it).
+      return 310;
+    case "cueList":
+      return 214;
+    case "tapTempo":
+      return 254;
+    case "crossfader":
+      return 244;
     case "toggle":
       if (c.style === "switch") return 46;
       if (c.image) return c.size === "compact" ? s.picturePadCompact : s.picturePadRegular;
@@ -314,7 +324,18 @@ export function itemsFor(
 
 /** Figma heights the stretchable controls never go below. */
 function minFor(c: AnyControl): number | undefined {
-  if (c.type === "thumbstick") return 206;
+  switch (c.type) {
+    case "thumbstick":
+      return 206;
+    case "audioGain":
+      return 256;
+    case "mediaQueue":
+      return 264;
+    case "layerMixer":
+      return 308;
+    case "schedule":
+      return 260;
+  }
   return undefined;
 }
 

@@ -25,7 +25,7 @@ tokens, control logic and every component, documented in Storybook. It lives in
 | `apps/storybook`    | The docs: every component × state, theme, brand and phone/tablet viewport                  |
 
 Controls: fader (vertical, horizontal, crossfade, relative jog), knob, encoder, hue ring, jog wheel,
-XY pad, thumbstick, gyroscope, meter, pads, toggles, hold-to-confirm, segmented, button group,
+XY pad, thumbstick, gyroscope, camera, cue list, tap tempo, crossfader, media queue, schedule, meter, pads, toggles, hold-to-confirm, segmented, button group,
 colour picker, scene list, image and prompt controls.
 
 ![VJ console layout on a tablet](docs/img/vj-console.png)

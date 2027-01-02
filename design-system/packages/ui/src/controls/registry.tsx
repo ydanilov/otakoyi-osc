@@ -9,6 +9,14 @@ import {
   Segmented,
   ToggleControl,
 } from "./discrete";
+import { AudioGain } from "./AudioGain";
+import { Camera } from "./Camera";
+import { Crossfader } from "./Crossfader";
+import { CueList } from "./CueList";
+import { LayerMixer } from "./LayerMixer";
+import { MediaQueue } from "./MediaQueue";
+import { Schedule } from "./Schedule";
+import { TapTempo } from "./TapTempo";
 import { ColorPicker } from "./ColorPicker";
 import { Fader } from "./Fader";
 import { Gyroscope } from "./Gyroscope";
@@ -45,4 +53,12 @@ export const controlRegistry: { [T in ControlType]: React.ComponentType<ControlP
   image: ImageUpload,
   mic: MicControl,
   prompt: PromptControl,
+  camera: Camera,
+  cueList: CueList,
+  tapTempo: TapTempo,
+  audioGain: AudioGain,
+  crossfader: Crossfader,
+  mediaQueue: MediaQueue,
+  layerMixer: LayerMixer,
+  schedule: Schedule,
 };

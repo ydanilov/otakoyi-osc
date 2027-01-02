@@ -2,6 +2,7 @@ import type { BridgeHttp } from "@osc/protocol";
 import { createMemoryServices, type ControlServices } from "@osc/ui";
 import { resolveAsset } from "./assets";
 import { DEMO_ASSETS } from "./demo";
+import { cameraInput } from "./platform/camera";
 import { audioInput, imagePicker } from "./platform/media";
 import { motionInput } from "./platform/motion";
 import { prefsStorage } from "./platform/storage";
@@ -21,6 +22,8 @@ export function bridgeServices(
     imagePicker,
     audio: audioInput,
     motion: motionInput,
+    camera: cameraInput,
+    cameraFeed: http.camera,
     viewPrefs: prefsStorage,
     media: {
       remote: true,
@@ -41,6 +44,8 @@ export function galleryServices(): Omit<ControlServices, "pult"> {
     imagePicker,
     audio: audioInput,
     motion: motionInput,
+    camera: cameraInput,
+    cameraFeed: { send: async () => {} },
     viewPrefs: prefsStorage,
     media,
     prompts,

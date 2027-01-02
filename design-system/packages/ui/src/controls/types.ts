@@ -8,4 +8,6 @@ export interface ControlProps<T extends ControlType> {
   onChange: (value: ControlValue) => void;
   /** View-only (another device holds control) or offline. Interaction is blocked, value still updates. */
   disabled?: boolean;
+  /** This is a studio session (a schedule may only be changed by the studio). */
+  studio?: boolean;
 }

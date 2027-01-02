@@ -42,6 +42,14 @@ export const COMPONENTS: Record<string, ComponentRole> = {
   "Prompt Presets": control("prompt"),
   "Prompt Mix": control("prompt", "sets blend on the page's prompt control"),
   "Image Upload": control("image"),
+  Camera: control("camera", "address = prefix of /on, /facing, /torch"),
+  "Cue List": control("cueList", "cues from the quoted options on <address>/go"),
+  "Tap Tempo": control("tapTempo", "keys: min, max, step, default, beats"),
+  "Audio Gain": control("audioGain", "range on <address>/gain in dB"),
+  Crossfader: control("crossfader", "deck names from the captions"),
+  "Media Queue": control("mediaQueue", "the installation reports the items"),
+  "Fader Bank Compact": control("layerMixer", "one layer per strip"),
+  Schedule: control("schedule", "slots as drawn; keys: quiet=HH:MM, jump"),
   Unsupported: chrome,
 
   // Containers and patterns (built from config by the pult renderer)
