@@ -15,7 +15,7 @@ import {
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { Text } from "@osc/ui/components/ui/text";
 import { cn } from "@osc/ui/lib/utils";
-import { CONTINUOUS, useDepthStyle, usePressState } from "../ds/depth";
+import { CONTINUOUS, PRESS_AT_ONCE, useDepthStyle, usePressState } from "../ds/depth";
 import { MenuSwitch } from "../forms/MenuSwitch";
 import { Glyph } from "../ds/Glyph";
 import { iconByName } from "../ds/iconByName";
@@ -66,6 +66,7 @@ export function Pad({
   );
   return (
     <Pressable
+      {...PRESS_AT_ONCE}
       ref={lit.ref}
       disabled={disabled}
       onPressIn={press.onPressIn}

@@ -84,6 +84,13 @@ export function Surface({
 }
 
 /**
+ * For keys that act on touch down. React Native Web waits 50 ms before `onPressIn` and drops a press
+ * that ends sooner, so a quick tap on a momentary pad sent nothing. Native has no such delay and
+ * ignores the prop.
+ */
+export const PRESS_AT_ONCE = { delayPressIn: 0 } as object;
+
+/**
  * Pressed state for a pressable surface. `forced` lets stories and Figma "State=Pressed" variants
  * render the pressed look without a finger on the screen.
  */

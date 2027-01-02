@@ -103,7 +103,10 @@ export const PermissionDenied: Story = {
   args: { services: DENIED, height: 346 },
   play: async ({ canvas }) => {
     await expect(await canvas.findByText("Camera access is off for Otakoyi.")).toBeVisible();
-    await expect(await canvas.findByRole("button", { name: "Open Settings" })).toBeVisible();
+    // The button moves under the card once the cell is measured.
+    await waitFor(() =>
+      expect(canvas.getByRole("button", { name: "Open Settings" })).toBeVisible(),
+    );
   },
 };
 /** The bridge stopped answering: the camera is released and says so. */
