@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Control, ControlOf } from "@osc/schema";
 import type { Bridge } from "@osc/bridge-core";
+import { CameraHub, isJpeg, MAX_FRAME_BYTES } from "./camera";
 import { ImageLibrary, validateImage } from "./images";
 import { PromptStore, UNDO_WINDOW_MS } from "./prompts";
 
@@ -18,6 +19,7 @@ import { PromptStore, UNDO_WINDOW_MS } from "./prompts";
  *   POST   /api/prompts/<id>/restore          undo a delete (410 when too late)
  *   POST   /api/prompts/<id>/duplicate
  *   PUT    /api/prompts/order?pult=&control=  { ids } (persisted order)
+ *   POST   /api/camera?pult=&control=         one JPEG frame of the camera control (camera.ts)
  *   GET    /api/activity?limit=                recent activity (connect, set, lease, action, …)
  *
  * Auth: `x-otakoyi-secret` (installation PIN or studio key) and `x-otakoyi-device` (the device id
@@ -26,6 +28,7 @@ import { PromptStore, UNDO_WINDOW_MS } from "./prompts";
 export interface Api {
   images: ImageLibrary;
   prompts: PromptStore;
+  camera: CameraHub;
   handle(req: IncomingMessage, res: ServerResponse, url: URL): Promise<boolean>;
 }
 
@@ -45,6 +48,7 @@ class HttpError extends Error {
 export function createApi(bridge: Bridge, dir: string, now: () => number = Date.now): Api {
   const images = new ImageLibrary(dir, now);
   const prompts = new PromptStore(dir, now);
+  const camera = new CameraHub(bridge, now);
 
   const controlOf = <T extends Control["type"]>(url: URL, type: T) => {
     const pult = url.searchParams.get("pult") ?? "";
@@ -61,7 +65,7 @@ export function createApi(bridge: Bridge, dir: string, now: () => number = Date.
 
   async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promise<boolean> {
     const parts = url.pathname.split("/").filter(Boolean); // ["api", "images", id?, action?]
-    if (parts[0] !== "api" || !["images", "prompts", "activity"].includes(parts[1] ?? ""))
+    if (parts[0] !== "api" || !["images", "prompts", "activity", "camera"].includes(parts[1] ?? ""))
       return false;
     const who = bridge.authorize(header(req, "x-otakoyi-secret"), header(req, "x-otakoyi-device"));
     if (!who) throw new HttpError(401, "Wrong PIN");
@@ -75,6 +79,16 @@ export function createApi(bridge: Bridge, dir: string, now: () => number = Date.
       if (method !== "GET") throw new HttpError(405, "Method not allowed");
       const limit = Number(url.searchParams.get("limit")) || undefined;
       return json(res, 200, bridge.activity(limit));
+    }
+
+    if (parts[1] === "camera") {
+      if (method !== "POST" || parts[2]) throw new HttpError(405, "Method not allowed");
+      const { pult, control } = controlOf(url, "camera");
+      needsLease();
+      const frame = await readBody(req, MAX_FRAME_BYTES);
+      if (!isJpeg(frame)) throw new HttpError(415, "Frames must be JPEG");
+      if (!camera.push(pult, control.id, frame)) throw new HttpError(409, "The camera is off");
+      return json(res, 200, { ok: true });
     }
 
     if (parts[1] === "images") {
@@ -205,6 +219,7 @@ export function createApi(bridge: Bridge, dir: string, now: () => number = Date.
   return {
     images,
     prompts,
+    camera,
     async handle(req, res, url) {
       try {
         return await route(req, res, url);

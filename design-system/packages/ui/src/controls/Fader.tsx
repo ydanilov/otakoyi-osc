@@ -71,13 +71,15 @@ export type FaderProps = ControlProps<"fader"> & {
    * no lit line, the thumb LED dark. The fader still moves and sends.
    */
   muted?: boolean;
+  /** VoiceOver name when the fader has no label of its own (the crossfader draws the header). */
+  name?: string;
 };
 
 export function Fader(props: FaderProps) {
   return props.control.mode === "relative" ? <JogFader {...props} /> : <PositionFader {...props} />;
 }
 
-function PositionFader({ control: c, value, onChange, disabled, muted }: FaderProps) {
+function PositionFader({ control: c, value, onChange, disabled, muted, name }: FaderProps) {
   const t = useTheme();
   const { size, onLayout } = useLayout();
   const crossfade = c.mode === "crossfade";
@@ -324,7 +326,7 @@ function PositionFader({ control: c, value, onChange, disabled, muted }: FaderPr
           onLayout={onLayout}
           accessible
           accessibilityRole="adjustable"
-          accessibilityLabel={c.label ?? c.id}
+          accessibilityLabel={name ?? c.label ?? c.id}
           accessibilityValue={{
             text: formatValue(display, { unit: c.unit, decimals: stepDecimals(c.step) }),
           }}

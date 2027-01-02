@@ -2,6 +2,7 @@ import { argValue, type OscArg, type OscMessage } from "@osc/core";
 import { applyHsbFeedback, colorFromArgs, hsbToHex, type Hsb } from "./color";
 import {
   HSB_CHANNELS,
+  afterInteraction,
   hsbAddress,
   initialValue,
   isGroupValue,
@@ -11,6 +12,7 @@ import {
 } from "./logic";
 import { knobMode, wrapHue } from "./modes";
 import type { PromptAck } from "./prompt";
+import { isShowControl, showFeedback, showSlotArgs, showSlots } from "./show";
 import {
   targetOf,
   type AnyControl,
@@ -100,7 +102,9 @@ export class PultStore {
       // A button group listens on every button's own address; an `hsb` colour picker on its three
       // channel addresses (`<feedback or address>/h`, `/s`, `/b`).
       const addrs =
-        c.type === "buttonGroup" && !c.feedback
+        isShowControl(c) && fb
+          ? showSlots(c).map((slot) => fb + slot)
+          : c.type === "buttonGroup" && !c.feedback
           ? c.buttons.map((b) => b.address)
           : c.type === "colorPicker" && c.format === "hsb" && fb
             ? HSB_CHANNELS.map((ch) => hsbAddress(fb, ch))
@@ -202,7 +206,7 @@ export class PultStore {
       this.metaListeners.get(control.id)?.forEach((f) => f());
     }
     const previous = this.get(control.id);
-    this.set(control.id, value);
+    this.set(control.id, afterInteraction(control, previous, value));
     if (this.transport.interact) {
       this.transport.interact(this.pult.id, control, value, previous);
       return true;
@@ -246,7 +250,9 @@ export class PultStore {
         this.receiveHsb(c, msg);
         continue;
       }
-      const v = feedbackValue(c, msg, this.get(c.id));
+      const v = isShowControl(c)
+        ? showFeedback(c, slotOf(msg.address, feedbackBase(c)), msg.args, this.get(c.id))
+        : feedbackValue(c, msg, this.get(c.id));
       if (v !== undefined) this.set(c.id, v);
     }
   }
@@ -290,6 +296,11 @@ export class PultStore {
       list.filter((e, j) => j >= i || e.slot !== slot),
     );
     if (newer) return true;
+    // A show control has many parts: compare the one the message is about, not the whole state.
+    if (isShowControl(c)) {
+      const held = showSlotArgs(c, this.get(c.id), slot);
+      return !!held && sameArgs(held, msg.args);
+    }
     return sameValue(this.values.get(c.id), this.sentValue.get(c.id) ?? null);
   }
 

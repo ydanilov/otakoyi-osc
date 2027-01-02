@@ -15,7 +15,7 @@ import {
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { Text } from "@osc/ui/components/ui/text";
 import { cn } from "@osc/ui/lib/utils";
-import { CONTINUOUS, useDepthStyle, usePressState } from "../ds/depth";
+import { CONTINUOUS, PRESS_AT_ONCE, useDepthStyle, usePressState } from "../ds/depth";
 import { MenuSwitch } from "../forms/MenuSwitch";
 import { Glyph } from "../ds/Glyph";
 import { iconByName } from "../ds/iconByName";
@@ -27,14 +27,15 @@ import { TouchLightView, usePressLight, useTouchLight } from "./TouchLight";
 import type { ControlProps } from "./types";
 import { useLayout } from "./useLayout";
 
-type PadLook = "rest" | "on" | "pressed";
+/** `primary`: the one main key of a control (GO), filled but not glowing until pressed. */
+type PadLook = "rest" | "on" | "pressed" | "primary";
 
 /**
  * Shared pad (Figma `Pad` / `Toggle`): a raised key. `on` (latched) = lit ring + soft glow on a
  * pressed-in key — never a solid fill; `pressed` (a momentary key under the finger) = the lit key
  * with the active glow. Glow appears only on lit / pressed keys.
  */
-function Pad({
+export function Pad({
   look = "rest",
   disabled,
   children,
@@ -60,11 +61,12 @@ function Pad({
   const depth = look === "pressed" ? "flat" : look === "on" || press.pressed ? "pressed" : "raised";
   const shadow = useDepthStyle(
     disabled ? "flat" : depth,
-    !disabled && look !== "rest" ? "signal" : false,
-    look === "pressed" ? "active" : "rest",
+    !disabled && (look === "primary" ? press.pressed : look !== "rest") ? "signal" : false,
+    look === "pressed" || look === "primary" ? "active" : "rest",
   );
   return (
     <Pressable
+      {...PRESS_AT_ONCE}
       ref={lit.ref}
       disabled={disabled}
       onPressIn={press.onPressIn}
@@ -72,7 +74,7 @@ function Pad({
       onPressOut={press.onPressOut}
       className={cn(
         "min-h-touch flex-1 items-center justify-center px-3",
-        look === "pressed" ? "bg-primary" : "bg-card",
+        look === "pressed" || look === "primary" ? "bg-primary" : "bg-card",
         className,
       )}
       style={[
@@ -94,7 +96,7 @@ function Pad({
   );
 }
 
-function PadLabel({ pressed, children }: { pressed?: boolean; children: React.ReactNode }) {
+export function PadLabel({ pressed, children }: { pressed?: boolean; children: React.ReactNode }) {
   return (
     <Text
       className={cn(

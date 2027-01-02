@@ -31,7 +31,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Otakoyi Control uses the camera to scan the pairing QR shown on the installation.",
+          "cameraPermission": "Otakoyi Control uses the camera to scan the pairing QR and, when you switch the camera control on, to show its picture on the installation.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }

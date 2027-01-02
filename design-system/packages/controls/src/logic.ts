@@ -8,6 +8,15 @@ import type { Control, ControlOf } from "@osc/schema";
 import type { MicFrame } from "./mic";
 import { knobMode, wrapHue } from "./modes";
 import type { PromptValue } from "./prompt";
+import {
+  initialShow,
+  isShowControl,
+  isShowPatch,
+  mergeShow,
+  showMessages,
+  type ShowPatch,
+  type ShowState,
+} from "./show";
 
 export type Curve = "linear" | "log" | "exp";
 
@@ -355,6 +364,9 @@ export type ControlValue =
   | { image: string; path: string }
   | MicFrame
   | PromptValue
+  /** Show controls (show.ts): the whole state, and the patch an interaction sends. */
+  | ShowState
+  | ShowPatch
   | null;
 
 /** Loose view of an object value, for shape checks before reading fields. */
@@ -424,6 +436,7 @@ export function messagesFor(
   value: ControlValue,
   previous?: ControlValue,
 ): OscMessage[] {
+  if (isShowControl(c)) return showMessages(c, value, previous);
   switch (c.type) {
     case "button": {
       const pressed =
@@ -542,6 +555,7 @@ export function messagesFor(
 
 /** Initial state value of a control before any feedback arrives. */
 export function initialValue(c: Control): ControlValue {
+  if (isShowControl(c)) return initialShow(c);
   switch (c.type) {
     case "fader":
       if (c.mode === "relative") return null; // endless: no position to hold
@@ -583,4 +597,13 @@ export function initialValue(c: Control): ControlValue {
     case "holdToConfirm":
       return null;
   }
+}
+
+/** What a control holds after an interaction: a show control merges its patch, others replace. */
+export function afterInteraction(
+  c: Control,
+  current: ControlValue,
+  value: ControlValue,
+): ControlValue {
+  return isShowControl(c) && isShowPatch(value) ? mergeShow(c, current, value) : value;
 }

@@ -392,6 +392,14 @@ export class Simulator {
           return v as PromptPresetDto[];
         },
       },
+      camera: {
+        // The demo has no installation to show the picture on: frames are accepted and dropped.
+        send: async (pult, id) => {
+          control(pult, id, "camera");
+          needsLease();
+          return { ok: true as const };
+        },
+      },
       activity: async (limit?: number) => this.bridge.activity(limit) as ActivityEntry[],
       health: async () => this.bridge.health() as BridgeHealth,
     };

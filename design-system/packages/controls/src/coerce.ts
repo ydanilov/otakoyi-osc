@@ -1,6 +1,7 @@
 import type { Control } from "@osc/schema";
 import { clamp, type ControlValue } from "./logic";
 import { knobMode, wrapHue } from "./modes";
+import { coerceShow, isShowControl } from "./show";
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 const isObj = (v: unknown): v is Record<string, unknown> =>
@@ -12,6 +13,7 @@ const isObj = (v: unknown): v is Record<string, unknown> =>
  * The bridge runs every incoming `set` through this before it reaches OSC.
  */
 export function coerceValue(c: Control, v: unknown): ControlValue | undefined {
+  if (isShowControl(c)) return coerceShow(c, v);
   switch (c.type) {
     case "fader":
     case "knob": {

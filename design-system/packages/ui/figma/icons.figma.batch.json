@@ -288,6 +288,12 @@
       "component": "CaretUpDownIcon",
       "source": "design-system/packages/ui/src/ds/icons.ts",
       "icon": "CaretUpDownIcon"
+    },
+    {
+      "url": "<OSC>?node-id=23-106",
+      "component": "DotsSixVerticalIcon",
+      "source": "design-system/packages/ui/src/ds/icons.ts",
+      "icon": "DotsSixVerticalIcon"
     }
   ]
 }

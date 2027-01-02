@@ -534,6 +534,152 @@ export const Prompt = z.object({
   confirmMs: z.number().int().min(0).max(60000).default(4000),
 });
 
+/** Camera stream: the facing and torch the camera starts with are runtime state, not config. */
+export const Camera = z.object({
+  ...base,
+  type: z.literal("camera"),
+  /** Prefix: `<address>/on`, `<address>/facing`, `<address>/torch`. Frames go to the bridge. */
+  address,
+  /** Frames a second the controlling device sends at most (the network may allow fewer). */
+  fps: z.number().int().min(1).max(30).default(12),
+  /** Height of the frames in pixels (16:9). */
+  quality: z.enum(["480p", "720p"]).default("720p"),
+  facing: z.enum(["back", "front"]).default("back"),
+});
+
+/**
+ * Cue stack for timed shows. GO fires the next cue, Back fires the previous one, Skip moves the
+ * pointer without firing. Cues are always sent by value (`<address>/go <value>`), never as "next",
+ * so a repeated message cannot run the show ahead.
+ */
+export const CueList = z.object({
+  ...base,
+  type: z.literal("cueList"),
+  address,
+  cues: z
+    .array(
+      z.object({
+        id,
+        /** As the operator reads it, e.g. "Q12 · Drop". */
+        label: z.string().min(1).max(64),
+        /** What is sent; default: the cue's position in the list, from 1. */
+        value: oscValue.optional(),
+      }),
+    )
+    .min(1)
+    .max(500),
+});
+
+/** Tap tempo: four taps set the BPM, − / + nudge it by `step`. */
+export const TapTempo = z.object({
+  ...base,
+  type: z.literal("tapTempo"),
+  address,
+  min: z.number().positive().default(40),
+  max: z.number().positive().default(240),
+  step: z.number().positive().default(0.1),
+  default: z.number().positive().default(120),
+  /** Beats in a bar: how many dots, and the range of `<address>/beat`. */
+  beats: z.number().int().min(2).max(8).default(4),
+});
+
+/** Input level next to a gain knob, to calibrate audio-reactive visuals on site. */
+export const AudioGain = z.object({
+  ...base,
+  type: z.literal("audioGain"),
+  address,
+  /** Gain range in dB. */
+  min: z.number().default(-24),
+  max: z.number().default(24),
+  step: z.number().positive().default(0.5),
+  default: z.number().default(0),
+});
+
+const deck = z.object({
+  label: z.string().min(1).max(64),
+  /** Preview until the installation reports what the deck plays: an asset path or URL. */
+  preview: assetRef.optional(),
+});
+
+/** A/B crossfade with a preview of both decks. Sends the same value as a crossfade fader. */
+export const Crossfader = z.object({
+  ...base,
+  type: z.literal("crossfader"),
+  address,
+  a: deck.default({ label: "A" }),
+  b: deck.default({ label: "B" }),
+  default: z.number().min(0).max(1).default(0.5),
+  throttleHz: z.number().min(1).max(240).default(60),
+});
+
+/**
+ * Ordered media queue. The queue belongs to the installation, which reports it; `items` is only
+ * what the pult shows until then.
+ */
+export const MediaQueue = z.object({
+  ...base,
+  type: z.literal("mediaQueue"),
+  address,
+  items: z
+    .array(
+      z.object({
+        id: z.string().min(1).max(64),
+        title: z.string().min(1).max(200),
+        /** Length in seconds. */
+        seconds: z.number().min(0).default(0),
+        image: assetRef.optional(),
+      }),
+    )
+    .max(200)
+    .default([]),
+});
+
+/** Dense layer mixer (Figma Fader Bank Compact): a narrow fader with Mute and Solo per layer. */
+export const LayerMixer = z.object({
+  ...base,
+  type: z.literal("layerMixer"),
+  address,
+  layers: z
+    .array(
+      z.object({
+        /** Part of the address: `<address>/<id>/level`, `/mute`, `/solo`. */
+        id,
+        label: z.string().min(1).max(8),
+        default: z.number().min(0).max(1).default(0),
+      }),
+    )
+    .min(2)
+    .max(8),
+  throttleHz: z.number().min(1).max(240).default(60),
+});
+
+export const TIME_OF_DAY = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+/**
+ * Day schedule of a permanent installation. It runs in the installation, which reports the slots,
+ * the clock and what is on; `slots` is what the pult shows until then.
+ */
+export const Schedule = z.object({
+  ...base,
+  type: z.literal("schedule"),
+  address,
+  slots: z
+    .array(
+      z.object({
+        id: z.string().min(1).max(64),
+        /** Start, 24-hour `HH:MM`; a slot runs until the next one starts (past midnight too). */
+        time: z.string().regex(TIME_OF_DAY, "time: HH:MM, 24-hour"),
+        label: z.string().min(1).max(64),
+        /** Idle hours (night): drawn dim on the timeline. */
+        quiet: z.boolean().default(false),
+      }),
+    )
+    .max(48)
+    .default([]),
+  /** Who may jump to a slot: only a studio session (default) or whoever holds control. */
+  jump: z.enum(["studio", "control"]).default("studio"),
+});
+
 export const Control = z.discriminatedUnion("type", [
   Button,
   Toggle,
@@ -553,7 +699,31 @@ export const Control = z.discriminatedUnion("type", [
   ImageUpload,
   Mic,
   Prompt,
+  Camera,
+  CueList,
+  TapTempo,
+  AudioGain,
+  Crossfader,
+  MediaQueue,
+  LayerMixer,
+  Schedule,
 ]);
+
+/**
+ * Show controls have several addresses under their own. `sends`: what the pult sends; `reports`:
+ * what only the installation sends back (it may also report everything in `sends`). `""` is the
+ * address itself. The layer mixer has these per layer: `<address>/<layer>/level`.
+ */
+export const SHOW_ADDRESSES = {
+  camera: { sends: ["/on", "/facing", "/torch"], reports: [] },
+  cueList: { sends: ["/go", "/next"], reports: [] },
+  tapTempo: { sends: ["/bpm"], reports: ["/beat", "/sync"] },
+  audioGain: { sends: ["/gain"], reports: ["/level"] },
+  crossfader: { sends: [""], reports: ["/a", "/b"] },
+  mediaQueue: { sends: ["/paused", "/order"], reports: ["/items", "/playing", "/position"] },
+  layerMixer: { sends: ["/level", "/mute", "/solo"], reports: [] },
+  schedule: { sends: ["/active"], reports: ["/slots", "/now"] },
+} as const satisfies Record<string, { sends: string[]; reports: string[] }>;
 
 export const CONTROL_TYPES = Control.options.map((o) => o.shape.type.value);
 
@@ -850,6 +1020,20 @@ const InstallationConfigBase = z
               path: [...path, "target"],
               message: `Unknown target "${c.target}"`,
             });
+          const parts =
+            c.type === "cueList"
+              ? c.cues
+              : c.type === "layerMixer"
+                ? c.layers
+                : c.type === "mediaQueue"
+                  ? c.items
+                  : c.type === "schedule"
+                    ? c.slots
+                    : [];
+          parts.forEach((x, i) => {
+            if (parts.findIndex((y) => y.id === x.id) !== i)
+              ctx.addIssue({ code: "custom", path, message: `Duplicate id "${x.id}" in "${c.id}"` });
+          });
           if ("min" in c && "max" in c && typeof c.min === "number" && c.max <= c.min)
             ctx.addIssue({
               code: "custom",

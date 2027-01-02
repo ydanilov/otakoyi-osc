@@ -290,7 +290,12 @@
               "type": "colorPicker",
               "label": "Tint",
               "address": "/wall/tint",
-              "swatches": ["#C6FF3D", "#3DD6FF", "#FF3D8B", "#FFFFFF"]
+              "swatches": [
+                "#C6FF3D",
+                "#3DD6FF",
+                "#FF3D8B",
+                "#FFFFFF"
+              ]
             }
           ],
           "layout": {
@@ -546,7 +551,9 @@
                   "value": "on"
                 }
               ],
-              "default": ["particles"]
+              "default": [
+                "particles"
+              ]
             },
             {
               "id": "strobe",
@@ -761,6 +768,266 @@
                 "y": 15,
                 "w": 12,
                 "h": 3
+              }
+            }
+          }
+        },
+        {
+          "id": "show",
+          "title": "Show",
+          "controls": [
+            {
+              "id": "cues",
+              "type": "cueList",
+              "label": "Cues",
+              "address": "/show/cues",
+              "cues": [
+                {
+                  "id": "q1",
+                  "label": "Q1 · Doors"
+                },
+                {
+                  "id": "q2",
+                  "label": "Q2 · Intro"
+                },
+                {
+                  "id": "q3",
+                  "label": "Q3 · Drop"
+                },
+                {
+                  "id": "q4",
+                  "label": "Q4 · Break"
+                }
+              ]
+            },
+            {
+              "id": "tempo",
+              "type": "tapTempo",
+              "label": "Tempo",
+              "address": "/show/tempo",
+              "default": 128
+            },
+            {
+              "id": "audio-in",
+              "type": "audioGain",
+              "label": "Audio in",
+              "address": "/show/audio",
+              "default": 6
+            },
+            {
+              "id": "decks",
+              "type": "crossfader",
+              "label": "Mix A / B",
+              "address": "/show/mix",
+              "a": {
+                "label": "Aurora"
+              },
+              "b": {
+                "label": "Signal"
+              }
+            },
+            {
+              "id": "queue",
+              "type": "mediaQueue",
+              "label": "Queue",
+              "address": "/show/queue",
+              "items": [
+                {
+                  "id": "lumen",
+                  "title": "Sponsor reel · Lumen",
+                  "seconds": 90
+                },
+                {
+                  "id": "keynote",
+                  "title": "Keynote intro",
+                  "seconds": 20
+                },
+                {
+                  "id": "ledger",
+                  "title": "Partner loop · Ledger",
+                  "seconds": 120
+                },
+                {
+                  "id": "break",
+                  "title": "Break countdown",
+                  "seconds": 300
+                }
+              ]
+            },
+            {
+              "id": "mixer",
+              "type": "layerMixer",
+              "label": "Layers",
+              "address": "/show/layer",
+              "layers": [
+                {
+                  "id": "1",
+                  "label": "L1",
+                  "default": 0.8
+                },
+                {
+                  "id": "2",
+                  "label": "L2",
+                  "default": 0.55
+                },
+                {
+                  "id": "3",
+                  "label": "L3",
+                  "default": 0.6
+                },
+                {
+                  "id": "4",
+                  "label": "L4",
+                  "default": 0.7
+                },
+                {
+                  "id": "5",
+                  "label": "L5",
+                  "default": 0.35
+                },
+                {
+                  "id": "6",
+                  "label": "L6",
+                  "default": 0.9
+                }
+              ]
+            },
+            {
+              "id": "today",
+              "type": "schedule",
+              "label": "Today",
+              "address": "/show/schedule",
+              "jump": "control",
+              "slots": [
+                {
+                  "id": "morning",
+                  "time": "07:00",
+                  "label": "Morning · calm"
+                },
+                {
+                  "id": "day",
+                  "time": "12:00",
+                  "label": "Day · live data"
+                },
+                {
+                  "id": "evening",
+                  "time": "18:00",
+                  "label": "Evening · warm"
+                },
+                {
+                  "id": "night",
+                  "time": "22:00",
+                  "label": "Night · idle",
+                  "quiet": true
+                }
+              ]
+            },
+            {
+              "id": "camera",
+              "type": "camera",
+              "label": "Camera",
+              "address": "/show/camera"
+            }
+          ],
+          "layout": {
+            "tablet": {
+              "cues": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 6
+              },
+              "tempo": {
+                "x": 4,
+                "y": 0,
+                "w": 4,
+                "h": 6
+              },
+              "audio-in": {
+                "x": 8,
+                "y": 0,
+                "w": 4,
+                "h": 6
+              },
+              "decks": {
+                "x": 0,
+                "y": 6,
+                "w": 4,
+                "h": 6
+              },
+              "queue": {
+                "x": 4,
+                "y": 6,
+                "w": 4,
+                "h": 6
+              },
+              "mixer": {
+                "x": 8,
+                "y": 6,
+                "w": 4,
+                "h": 6
+              },
+              "today": {
+                "x": 0,
+                "y": 12,
+                "w": 4,
+                "h": 6
+              },
+              "camera": {
+                "x": 4,
+                "y": 12,
+                "w": 4,
+                "h": 6
+              }
+            },
+            "phone": {
+              "cues": {
+                "x": 0,
+                "y": 0,
+                "w": 12,
+                "h": 6
+              },
+              "tempo": {
+                "x": 0,
+                "y": 6,
+                "w": 12,
+                "h": 6
+              },
+              "audio-in": {
+                "x": 0,
+                "y": 12,
+                "w": 12,
+                "h": 6
+              },
+              "decks": {
+                "x": 0,
+                "y": 18,
+                "w": 12,
+                "h": 6
+              },
+              "queue": {
+                "x": 0,
+                "y": 24,
+                "w": 12,
+                "h": 6
+              },
+              "mixer": {
+                "x": 0,
+                "y": 30,
+                "w": 12,
+                "h": 6
+              },
+              "today": {
+                "x": 0,
+                "y": 36,
+                "w": 12,
+                "h": 6
+              },
+              "camera": {
+                "x": 0,
+                "y": 42,
+                "w": 12,
+                "h": 6
               }
             }
           }

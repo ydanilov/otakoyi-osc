@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-native-web-vite";
+import { expect, userEvent } from "storybook/test";
 import * as React from "react";
 import { ControlHarness } from "../stories/ControlHarness";
 import { makeControl } from "../stories/controls";
@@ -80,6 +81,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Idle: Story = {};
+/** A tap with no measurable length still sends press and release. */
+export const QuickTap: Story = {
+  play: async ({ canvas }) => {
+    const pad = await canvas.findByRole("button");
+    await userEvent.click(pad);
+    await expect(await canvas.findByText(/^OSC → \S+ 0$/)).toBeVisible();
+  },
+};
 export const Pressed: Story = { args: { pressed: true } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Regular: Story = { args: { size: "regular" } };

@@ -38,6 +38,7 @@ export function ConnectedControl({
       value={value}
       onChange={onChange}
       disabled={mode !== "control" || !enabled}
+      studio={studio}
       {...extra}
     />
   );

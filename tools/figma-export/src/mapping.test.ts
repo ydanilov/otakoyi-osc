@@ -545,3 +545,100 @@ describe("mapFrame — panels and icons", () => {
     expect(r.panels[0]!.title).toBeUndefined();
   });
 });
+
+describe("mapFrame — show controls", () => {
+  const text = (name: string, t = name): FNode => ({ id: `t:${++n}`, name, type: "TEXT", text: t });
+  const row = (name: string, ...texts: string[]): FNode => ({
+    id: `f:${++n}`,
+    name,
+    type: "FRAME",
+    children: texts.map((t) => text(t)),
+  });
+  const one = (component: string, annotation: string, children: FNode[] = []) => {
+    const r = mapFrame(
+      frame(inst(component, { name: "x", children, annotations: osc(annotation) })),
+    );
+    const { id: _id, label: _label, ...c }: Record<string, unknown> = r.controls[0]?.control ?? {};
+    return { c, codes: r.issues.filter((i) => i.level !== "info").map((i) => i.code) };
+  };
+
+  it("reads the base address from a group, from the parts, or as written", () => {
+    for (const a of [
+      "**/cam/{on,facing,torch}** · 10 Hz",
+      '**/cam/on** `1 | 0` · **/cam/facing** `"back" | "front"` · 10 Hz',
+      "**/cam** · 10 Hz",
+    ])
+      expect(one("Camera", a)).toEqual({
+        c: { type: "camera", address: "/cam", fps: 10 },
+        codes: [],
+      });
+  });
+
+  it("takes cues from the annotation and says when there are none", () => {
+    const quoted = one("Cue List", '**/cues/go** `"Q1 · Doors" | "Q2 · Drop"` · **/cues/next**');
+    expect(quoted).toEqual({
+      c: {
+        type: "cueList",
+        address: "/cues",
+        cues: [
+          { id: "cue-1", label: "Q1 · Doors" },
+          { id: "cue-2", label: "Q2 · Drop" },
+        ],
+      },
+      codes: [],
+    });
+    expect(one("Cue List", "**/cues/go** `int 10–11`").c.cues).toEqual([
+      { id: "cue-1", label: "Cue 10", value: 10 },
+      { id: "cue-2", label: "Cue 11", value: 11 },
+    ]);
+    expect(one("Cue List", "**/cues/go**").codes).toEqual(["missing-options"]);
+  });
+
+  it("takes layers, decks and slots from what is drawn", () => {
+    const strips = ["L1", "L2"].map((l, i) => row(`Strip ${i + 1}`, l, "M", "S"));
+    const mixer = "**/mix/{1–2}/level** `float 0–1` · **/mix/{1–2}/mute** `1 | 0`";
+    expect(one("Fader Bank Compact", mixer, strips)).toEqual({
+      c: {
+        type: "layerMixer",
+        address: "/mix",
+        layers: [
+          { id: "1", label: "L1" },
+          { id: "2", label: "L2" },
+        ],
+      },
+      codes: [],
+    });
+    expect(one("Fader Bank Compact", "**/mix/{1–3}/level**", strips).codes).toEqual([
+      "option-count",
+    ]);
+    const decks = [row("Deck A", "A", "Aurora"), row("Deck B", "B", "Signal")];
+    expect(one("Crossfader", "**/xf** `float 0–1`", decks).c).toMatchObject({
+      address: "/xf",
+      a: { label: "Aurora" },
+      b: { label: "Signal" },
+    });
+    const day = [row("Slot", "07:00", "Morning"), row("Slot", "22:00", "Night")];
+    expect(one("Schedule", "**/day/active** · quiet=22:00 jump=control", day).c).toMatchObject({
+      address: "/day",
+      jump: "control",
+      slots: [
+        { id: "morning", time: "07:00" },
+        { id: "night", quiet: true },
+      ],
+    });
+  });
+
+  it("reads ranges for tempo and gain", () => {
+    expect(one("Audio Gain", "**/in/gain** `float -12–12` · step=1").c).toMatchObject({
+      address: "/in",
+      min: -12,
+      max: 12,
+      step: 1,
+    });
+    expect(one("Tap Tempo", "**/t/{bpm,beat,sync}** · default=128").c).toMatchObject({
+      address: "/t",
+      default: 128,
+    });
+    expect(one("Media Queue", "").codes).toEqual(["missing-address"]);
+  });
+});

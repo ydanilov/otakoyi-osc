@@ -35,6 +35,8 @@ What is different in Expo Go:
   strings in `app.json`. The app's own icon, name and splash are not used either.
 - **Status notifications** work (they are local notifications). Expo Go prints a warning that
   push notifications are not supported; the app does not use push.
+- **The camera control** uses stills taken in a loop (ADR-023). Check on a real phone: frames a second,
+  the torch, and that no shutter sound plays.
 - **Photos and the microphone** (image and mic controls) are not wired on native yet, in Expo Go or
   in a build (`src/lib/platform/media.ts`); they work in the web pult.
 - Expo Go from the App Store / Play Store only runs the **current** SDK. If the store's Expo Go is

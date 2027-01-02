@@ -66,6 +66,40 @@ export interface MotionInput {
   openSettings?: (() => void) | undefined;
 }
 
+/** Camera access as the platform reports it before asking. */
+export type CameraPermission = "granted" | "denied" | "undetermined";
+
+export interface CameraViewProps {
+  facing: "back" | "front";
+  torch: boolean;
+  /** Frame height (16:9). */
+  quality: "480p" | "720p";
+  /** How often a frame is wanted, a second. */
+  fps: number;
+  /** One JPEG frame, exactly as the preview shows it (the front camera is mirrored). */
+  onFrame: (jpeg: Blob | ArrayBuffer | Uint8Array) => void;
+  /** The camera opened: whether this one has a torch. */
+  onReady: (c: { torch: boolean }) => void;
+  /** The camera could not be opened or stopped. */
+  onError: (e: Error) => void;
+}
+
+/** The device's camera for the camera control: a preview that also delivers JPEG frames. */
+export interface CameraInput {
+  /** False when there is no camera or the page may not use it (web over HTTP). */
+  readonly available: boolean;
+  permission(): Promise<CameraPermission>;
+  requestPermission(): Promise<boolean>;
+  /** Mounted only while the camera is on; unmounting releases it. Fills its parent. */
+  View: React.ComponentType<CameraViewProps> | null;
+  openSettings?: (() => void) | undefined;
+}
+
+/** Where camera frames go (the bridge, or nowhere in the demo). */
+export interface CameraFeed {
+  send(pult: string, control: string, jpeg: Blob | ArrayBuffer | Uint8Array): Promise<unknown>;
+}
+
 /** Image library on the bridge (or a demo stand-in). */
 export interface MediaLibrary {
   /**
@@ -131,6 +165,8 @@ export interface ControlServices {
   imagePicker: ImagePicker;
   audio: AudioInput;
   motion: MotionInput;
+  camera: CameraInput;
+  cameraFeed: CameraFeed;
   media: MediaLibrary;
   prompts: PromptPresets;
   /**
@@ -167,6 +203,13 @@ export const stubServices: ControlServices = {
     requestPermission: async () => false,
     start: unavailable,
   },
+  camera: {
+    available: false,
+    permission: async () => "undetermined",
+    requestPermission: async () => false,
+    View: null,
+  },
+  cameraFeed: { send: async () => {} },
   media: {
     remote: false,
     list: async () => [],

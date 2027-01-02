@@ -1,4 +1,4 @@
-import { initialValue, type ControlValue } from "@osc/controls";
+import { afterInteraction, initialValue, isShowControl, type ControlValue } from "@osc/controls";
 import type { Control, ControlType } from "@osc/schema";
 import type { BrandInput } from "@osc/tokens";
 import {
@@ -101,6 +101,26 @@ function activeValue(c: Control): ControlValue {
       return { level: 0.7, bands: [0.9, 0.7, 0.6, 0.4, 0.5, 0.3, 0.2, 0.1], beat: true };
     case "prompt":
       return { a: "misty forest at dawn", b: "neon city in the rain", mix: 0.4 };
+    case "cueList":
+      return { cue: 1, next: 2 };
+    case "tapTempo":
+      return { bpm: 128, beat: 1, sync: true };
+    case "audioGain":
+      return { gain: 6, level: 0.6 };
+    case "crossfader":
+      return { mix: 0.62, a: { label: c.a.label }, b: { label: c.b.label } };
+    case "mediaQueue":
+      return { items: c.items, playing: c.items[0]?.id ?? null, position: 42, paused: false };
+    case "layerMixer":
+      return {
+        levels: Object.fromEntries(c.layers.map((l, i) => [l.id, 0.9 - i * 0.1])),
+        muted: c.layers.slice(2, 3).map((l) => l.id),
+        solo: c.layers.slice(1, 2).map((l) => l.id),
+      };
+    case "schedule":
+      return { slots: c.slots, active: null, now: "14:20" };
+    case "camera":
+      return { on: false, facing: "front", torch: false };
   }
 }
 
@@ -124,7 +144,12 @@ function Cell({ control, state }: { control: Control; state: (typeof STATES)[num
     "prompt",
   ].includes(control.type);
   return (
-    <View className={cn("w-56 gap-2", tall ? "h-64" : "h-40")}>
+    <View
+      className={cn(
+        "gap-2",
+        isShowControl(control) ? "h-[340px] w-80" : tall ? "h-64 w-56" : "h-40 w-56",
+      )}
+    >
       <Text className="text-muted-foreground font-mono text-xs">
         {variantOf(control)} · {state}
       </Text>
@@ -132,7 +157,7 @@ function Cell({ control, state }: { control: Control; state: (typeof STATES)[num
         <Component
           control={control as never}
           value={value}
-          onChange={setValue}
+          onChange={(v) => setValue((cur) => afterInteraction(control, cur, v))}
           disabled={state === "View only"}
         />
       </View>

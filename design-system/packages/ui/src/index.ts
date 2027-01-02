@@ -31,6 +31,14 @@ export {
 } from "./controls/TouchLight";
 export { ImageUpload, MicControl } from "./controls/media";
 export { PromptControl } from "./controls/Prompt";
+export { AudioGain } from "./controls/AudioGain";
+export { Camera } from "./controls/Camera";
+export { Crossfader } from "./controls/Crossfader";
+export { CueList } from "./controls/CueList";
+export { LayerMixer } from "./controls/LayerMixer";
+export { MediaQueue } from "./controls/MediaQueue";
+export { Schedule } from "./controls/Schedule";
+export { TapTempo } from "./controls/TapTempo";
 export {
   ControlServicesProvider,
   createMemoryServices,
@@ -41,6 +49,10 @@ export {
   urlAsset,
   useControlServices,
   type AudioInput,
+  type CameraFeed,
+  type CameraInput,
+  type CameraPermission,
+  type CameraViewProps,
   type ControlServices,
   type ImagePicker,
   type ImageSource,

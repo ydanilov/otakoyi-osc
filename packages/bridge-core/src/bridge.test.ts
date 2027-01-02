@@ -107,6 +107,27 @@ describe("Bridge", () => {
     expect(osc).toHaveLength(0);
   });
 
+  it("merges show-control patches for everyone; only the studio changes a studio schedule", () => {
+    const { bridge, peer, osc, last } = setup();
+    const a = peer("a");
+    const b = peer("b");
+    bridge.feedback("td", message("/show/layer/1/mute", 1));
+    const patch = { layer: "2", level: 0.5 };
+    a.say({ t: "set", pult: "live", id: "mixer", value: { patch } });
+    expect(osc.map((m) => m.address)).toEqual(["/show/layer/2/level"]);
+    expect(last(b, "value")).toMatchObject({
+      value: { muted: ["1"], levels: { 2: 0.5 } },
+      by: "a",
+    });
+    const today = bridge.stores.get("live")!.control("today") as { jump: string };
+    today.jump = "studio";
+    a.say({ t: "set", pult: "live", id: "today", value: { patch: { jump: "evening" } } });
+    expect(last(a, "error")).toMatchObject({ code: "no-lease" });
+    today.jump = "control";
+    a.say({ t: "set", pult: "live", id: "today", value: { patch: { jump: "evening" } } });
+    expect(osc.at(-1)?.address).toBe("/show/schedule/active");
+  });
+
   it("clamps out-of-range values before they reach the installation", () => {
     const { peer, osc } = setup();
     peer("a").say({ t: "set", pult: "lobby", id: "intensity", value: 40 });

@@ -91,6 +91,31 @@ Only the device holding control sends; switching off or the app going to the bac
 `0 0` once. Echo `address x y` as feedback and other phones draw the dot where it is. Treat it like
 a joystick that holds its position: smooth it on your side if the visual needs calm movement.
 
+### Show controls
+
+These have several addresses under the control's own (written `address` here). Echo what you receive
+on the same address, and report the parts that are yours.
+
+| Control (config `type`) | You receive                                                               | You report                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `cueList`               | `/go <cue>` fire this cue · `/next <cue>` only mark it as next            | the same, when a cue is fired on your side                                                                     |
+| `tapTempo`              | `/bpm <float>`                                                            | `/beat <int>` 1…4 on every beat · `/sync 1 \| 0` when the tempo follows the music                              |
+| `audioGain`             | `/gain <float dB>`                                                        | `/level <0..1>` at about 10 Hz                                                                                 |
+| `crossfader`            | `address <0..1>`                                                          | `/a <name> [picture]` and `/b <name> [picture]`                                                                |
+| `mediaQueue`            | `/paused 1 \| 0` · `/order <id> <id> …` the whole new order               | `/items` with id, title, seconds, picture for every item · `/playing <id>` · `/position <seconds>` at 1 Hz     |
+| `layerMixer`            | `/<layer>/level <0..1>` · `/<layer>/mute 1 \| 0` · `/<layer>/solo 1 \| 0` | the same                                                                                                       |
+| `schedule`              | `/active <slot id>` jump to it                                            | `/slots` with id, `HH:MM`, name, quiet (0 or 1) for every slot · `/now <HH:MM>` once a minute · `/active <id>` |
+| `camera`                | `/on 1 \| 0` · `/facing "back" \| "front"` · `/torch 1 \| 0`              | the same                                                                                                       |
+
+- Lists (`/items`, `/slots`) are one OSC message with flat arguments. Send `""` for a picture you do
+  not have. Send them when the bridge starts answering and whenever they change.
+- A picture is a path in the config's asset bundle or an `http(s)` URL the pult can open.
+- Muting the other layers on solo is yours to do; the pult only sends the flag.
+- **The camera picture is not OSC.** After `/on 1`, read it from the bridge on the same computer:
+  `http://127.0.0.1:8080/camera/<pult id>/<control id>.mjpg` (stream) or `.jpg` (latest frame). The
+  addresses answer 404 while the camera is off, so open the stream when `/on 1` arrives and close it
+  on `/on 0`. They are not reachable from other machines.
+
 ## 2. Send feedback
 
 Send OSC to the bridge on **UDP 9000** (config `targets[].feedbackPort`) at `127.0.0.1` when the

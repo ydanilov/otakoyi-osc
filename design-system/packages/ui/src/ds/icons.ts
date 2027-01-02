@@ -55,3 +55,4 @@ export { CopyIcon } from "phosphor-react-native/src/icons/Copy";
 export { PencilSimpleIcon } from "phosphor-react-native/src/icons/PencilSimple";
 export { WaveformIcon } from "phosphor-react-native/src/icons/Waveform";
 export { VibrateIcon } from "phosphor-react-native/src/icons/Vibrate";
+export { DotsSixVerticalIcon } from "phosphor-react-native/src/icons/DotsSixVertical";

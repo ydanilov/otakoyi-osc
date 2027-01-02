@@ -84,6 +84,13 @@ const TEXT_LAYERS: Record<string, [string, string][]> = {
   "Button Grid": [["Label", "Cues"]],
   "Button Group": [["Label", "Layers"]],
   "Color Picker": [["Label", "Tint"]],
+  "Cue List": [["Label", "CUES"]],
+  "Tap Tempo": [["Label", "TEMPO"]],
+  "Audio Gain": [["Label", "AUDIO IN"]],
+  Crossfader: [["Label", "MIX A / B"]],
+  "Media Queue": [["Label", "QUEUE"]],
+  "Fader Bank Compact": [["Label", "LAYERS"]],
+  Schedule: [["Label", "TODAY"]],
 };
 
 /** Runs a published template the way Figma does, against a stand-in for the selected instance. */
@@ -173,6 +180,22 @@ describe("Code Connect", () => {
     const used = new Set(connected.map((e) => `${e.template}.figma.ts`));
     const files = readdirSync(path.join(root, "figma")).filter((f) => f.endsWith(".figma.ts"));
     expect(files.filter((f) => !used.has(f))).toEqual([]);
+  });
+
+  it("the Figma agent's guidelines only name components the library has", () => {
+    const dir = path.join(root, "../../figma-guidelines");
+    const names = new Set(registry.map((e) => e.figma));
+    // Code spans that are Figma terms, frames or variable collections, not components.
+    const other = /^(Theme|Base|Brand|Otakoyi|Active|Mode|Controls|Pult|Console)$/;
+    const unknown = readdirSync(dir)
+      .filter((f) => /^\d/.test(f))
+      .flatMap((f) =>
+        [...readFileSync(path.join(dir, f), "utf8").matchAll(/`([A-Z][A-Za-z]*(?: [A-Za-z]+)*)`/g)]
+          .map((m) => m[1]!)
+          .filter((n) => !names.has(n) && !other.test(n))
+          .map((n) => `${f}: ${n}`),
+      );
+    expect(unknown).toEqual([]);
   });
 
   it("takes the control id from the layer name on a client page", () => {

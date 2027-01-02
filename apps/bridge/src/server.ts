@@ -161,6 +161,11 @@ export async function startServer(opts: ServerOptions) {
       );
     }
     if (url.pathname.startsWith("/api/") && (await api.handle(req, res, url))) return;
+    if (url.pathname.startsWith("/camera/")) {
+      // The camera control's picture, for the installation software on this machine only.
+      if (!isLoopback(req.socket.remoteAddress)) return res.writeHead(403).end();
+      return api.camera.serve(req, res, url.pathname);
+    }
     if (url.pathname === "/pair.png") {
       // Images for the installation's own pairing overlay (TouchDesigner loads them from localhost).
       // ?card=1&w=1280&h=720 → full-frame card with the QR on the left; otherwise a bare QR.
@@ -303,6 +308,7 @@ export async function startServer(opts: ServerOptions) {
         );
       clearInterval(keepalive);
       clearInterval(ticker);
+      api.camera.close();
       for (const ws of wss.clients) ws.terminate();
       await new Promise((ok) => wss.close(ok));
       await new Promise((ok) => http.close(ok));

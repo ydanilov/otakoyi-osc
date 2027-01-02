@@ -179,7 +179,8 @@ are exporter API (ADR-014). Paths are under `packages/ui/src/`.
 New control types (ADR-015) — Fader Mode=Relative/Crossfade, Knob Mode=Relative/Color,
 Thumbstick, Button Group, Image, Mic, Prompt — and Gyroscope (204:853) live in `controls/*` (`Jog.tsx`,
 `Thumbstick.tsx`, `Gyroscope.tsx`, `media.tsx`, `Prompt.tsx`, `discrete.tsx`) and have stories. Not in code on purpose: Status Bar and
-Home Indicator (device chrome in mockups). Control compositions on the Patterns page (Fader Bank,
+Home Indicator (device chrome in mockups). The show controls (Camera, Cue List, Tap Tempo, Audio Gain,
+Crossfader, Media Queue, Fader Bank Compact = `LayerMixer`, Schedule) each have a file in `controls/`. Control compositions on the Patterns page (Fader Bank,
 Knob Group, Camera Control, Scene Bar…) are page `panels` in the config, drawn by the pult renderer
 (`pult/Panels.tsx`).
 

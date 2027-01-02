@@ -4,7 +4,14 @@ import {
   urlAsset,
   type ControlServices,
 } from "../platform/services";
-import { SAMPLE_PAD, SAMPLE_WALL } from "./images";
+import { storyCamera } from "./camera";
+import { SAMPLE_PAD, SAMPLE_TEAL, SAMPLE_WALL } from "./images";
+
+const SAMPLES: Record<string, { uri: string }> = {
+  "demo-pad.jpg": SAMPLE_PAD,
+  "sample-wall.png": SAMPLE_WALL,
+  "sample-teal.png": SAMPLE_TEAL,
+};
 
 /**
  * Control services for stories: in-memory media and prompt presets (like the demo installation),
@@ -18,7 +25,7 @@ export function storyServices(): ControlServices {
     pult: "stories",
     viewPrefs: memoryViewPrefs(),
     // The demo config's picture pad image; anything else only as an http(s) URL.
-    asset: (path) => (path === "demo-pad.jpg" ? SAMPLE_PAD : urlAsset(path)),
+    asset: (path) => (SAMPLES[path] ?? urlAsset(path)),
     media,
     prompts,
     imagePicker: {
@@ -42,6 +49,8 @@ export function storyServices(): ControlServices {
         return () => clearInterval(id);
       },
     },
+    camera: storyCamera,
+    cameraFeed: { send: async () => {} },
     audio: {
       available: true,
       requestPermission: async () => true,
