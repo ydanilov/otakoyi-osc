@@ -28,5 +28,6 @@ only as a table in `docs/figma.md`, which nothing checked.
 ## Consequences
 
 - A new or renamed Figma component needs a registry entry and, if it has code, a template.
-- While the other library is active, these connections are kept but not shown in Dev Mode or returned
-  by the Figma MCP server. The templates stay checked either way.
+- The library must be active before publishing: Figma refuses the upload while another one is, and
+  the workflow then fails. Connections published earlier are kept but not shown in Dev Mode or
+  returned by the Figma MCP server. The templates stay checked either way.
